@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Secuvia Secure Client Portal</title>
+<title>Secuvia — Enterprise Cybersecurity</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -40,12 +40,10 @@ body{
 .logo{
   display:flex;
   align-items:center;
-  gap:16px;
+  gap:18px;
 }
 
-.logo img{
-  height:56px; /* BIGGER, PREMIUM */
-}
+.logo img{height:58px}
 
 .logo span{
   font-size:28px;
@@ -53,101 +51,34 @@ body{
   letter-spacing:.4px;
 }
 
-.secure-badge{
-  font-size:13px;
-  color:var(--muted);
-}
-
-/* ===== LOGIN ===== */
-.login-wrap{
-  display:grid;
-  place-items:center;
-  padding:100px 20px;
-}
-
-.login-box{
-  background:linear-gradient(
-    180deg,
-    rgba(255,255,255,.10),
-    rgba(255,255,255,.04)
-  );
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  padding:50px;
-  width:100%;
-  max-width:420px;
-  backdrop-filter:blur(24px);
-}
-
-.login-box h2{
-  margin-bottom:8px;
-}
-
-.login-box p{
-  color:var(--muted);
-  margin-bottom:30px;
-}
-
-.field{
-  margin-bottom:18px;
-}
-
-.field label{
-  display:block;
-  font-size:13px;
-  margin-bottom:6px;
-  color:var(--muted);
-}
-
-.field input{
-  width:100%;
-  padding:14px;
-  border-radius:12px;
-  background:rgba(0,0,0,.4);
-  border:1px solid var(--border);
+.nav a{
+  margin-left:30px;
   color:var(--text);
-  font-size:14px;
+  text-decoration:none;
+  opacity:.85;
 }
+.nav a:hover{opacity:1}
 
-.login-btn{
-  width:100%;
-  padding:16px;
-  border-radius:14px;
-  background:linear-gradient(135deg,#38bdf8,#0ea5e9);
-  border:none;
-  font-weight:600;
-  color:#020617;
-  cursor:pointer;
-  margin-top:10px;
-}
-
-.login-note{
-  margin-top:18px;
-  font-size:13px;
-  color:var(--muted);
-  text-align:center;
-}
-
-/* ===== DASHBOARD ===== */
+/* ===== DASHBOARD PREVIEW ===== */
 .dashboard{
-  display:none;
-  padding:60px 72px 100px;
+  padding:120px 90px;
 }
 
 .dashboard h1{
-  font-size:42px;
+  font-size:44px;
   margin-bottom:8px;
 }
 
 .dashboard p{
   color:var(--muted);
+  max-width:600px;
 }
 
 .cards{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
   gap:30px;
-  margin-top:50px;
+  margin-top:60px;
 }
 
 .card{
@@ -158,48 +89,88 @@ body{
   );
   border:1px solid var(--border);
   border-radius:16px;
-  padding:30px;
+  padding:32px;
+  backdrop-filter:blur(24px);
 }
 
-.card h3{
-  margin-bottom:6px;
-}
+.card h3{margin-bottom:6px}
+.card p{color:var(--muted);font-size:14px}
 
-.card p{
-  font-size:14px;
-  color:var(--muted);
-}
-
-/* ===== ROBOT ===== */
+/* ===== 3D ROBOT ASSISTANT ===== */
 .robot{
-  margin-top:40px;
+  margin-top:80px;
   display:flex;
-  gap:20px;
+  gap:26px;
   align-items:flex-start;
-  max-width:600px;
+  max-width:700px;
 }
 
-.robot-face{
-  width:70px;
-  height:70px;
-  border-radius:18px;
-  background:rgba(56,189,248,.15);
+.robot-3d{
+  width:90px;
+  height:90px;
+  border-radius:22px;
+  background:
+    radial-gradient(circle at top left,#5fd0ff,#1e293b);
+  box-shadow:
+    0 30px 60px rgba(0,0,0,.6),
+    inset 0 0 20px rgba(255,255,255,.25);
   display:grid;
   place-items:center;
-  font-size:32px;
+  font-size:38px;
+  transform:
+    perspective(600px)
+    rotateX(12deg)
+    rotateY(-18deg);
+  transition:.4s ease;
 }
 
-.robot p{
+.robot-3d:hover{
+  transform:
+    perspective(600px)
+    rotateX(0deg)
+    rotateY(0deg)
+    scale(1.05);
+}
+
+.robot-text p{
   color:var(--muted);
-  line-height:1.6;
+  line-height:1.7;
 }
 
 /* ===== FOOTER ===== */
 footer{
-  text-align:center;
-  padding:40px;
-  color:var(--muted);
+  margin-top:140px;
+  border-top:1px solid var(--border);
+  padding:60px 80px 40px;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:40px;
+}
+
+footer h4{
   font-size:14px;
+  text-transform:uppercase;
+  letter-spacing:.4px;
+}
+
+footer a{
+  display:block;
+  margin-top:10px;
+  color:var(--muted);
+  text-decoration:none;
+  font-size:14px;
+}
+
+footer a:hover{color:var(--accent)}
+
+.footer-bottom{
+  margin-top:40px;
+  text-align:center;
+  font-size:13px;
+  color:var(--muted);
 }
 </style>
 </head>
@@ -211,79 +182,85 @@ footer{
     <img src="images/secuvia-logo.png" alt="Secuvia">
     <span>Secuvia</span>
   </div>
-  <div class="secure-badge">Secure Client Portal</div>
+  <nav class="nav">
+    <a href="#">Services</a>
+    <a href="#">Threat Models</a>
+    <a href="#">Portal</a>
+  </nav>
 </header>
 
-<!-- LOGIN -->
-<section class="login-wrap" id="login">
-  <div class="login-box">
-    <h2>Client Login</h2>
-    <p>Authorized access only. All activity is monitored.</p>
-
-    <div class="field">
-      <label>Email</label>
-      <input type="email" placeholder="you@company.com">
-    </div>
-
-    <div class="field">
-      <label>Password</label>
-      <input type="password" placeholder="••••••••">
-    </div>
-
-    <button class="login-btn" onclick="login()">Sign In Securely</button>
-
-    <div class="login-note">
-      SOC 2 • ISO 27001 • Encrypted Sessions
-    </div>
-  </div>
-</section>
-
-<!-- DASHBOARD -->
-<section class="dashboard" id="dashboard">
-  <h1>Security Overview</h1>
-  <p>Current risk posture based on latest assessments</p>
+<section class="dashboard">
+  <h1>Executive Security Overview</h1>
+  <p>
+    A centralized view of organizational risk,
+    attacker exposure, and compliance readiness —
+    built for security leadership.
+  </p>
 
   <div class="cards">
     <div class="card">
-      <h3>Risk Score</h3>
-      <p>Moderate — 3 critical issues under remediation</p>
+      <h3>Risk Posture</h3>
+      <p>Prioritized by exploitability and business impact.</p>
     </div>
     <div class="card">
       <h3>Attack Surface</h3>
-      <p>27 assets monitored • 2 exposed services</p>
+      <p>Externally exposed assets continuously evaluated.</p>
     </div>
     <div class="card">
-      <h3>Compliance Status</h3>
-      <p>SOC 2 & ISO controls aligned</p>
+      <h3>Compliance Alignment</h3>
+      <p>SOC 2 · ISO 27001 · Audit-ready evidence.</p>
     </div>
     <div class="card">
-      <h3>Last Assessment</h3>
-      <p>Completed 14 days ago</p>
+      <h3>Analyst Oversight</h3>
+      <p>Human-verified findings — no scanner noise.</p>
     </div>
   </div>
 
   <div class="robot">
-    <div class="robot-face">🤖</div>
-    <p>
-      Welcome to Secuvia.  
-      Your environment is continuously evaluated against real-world attack paths.
-      Our analysts are available if you need executive or technical guidance.
-    </p>
+    <div class="robot-3d">🤖</div>
+    <div class="robot-text">
+      <p>
+        Welcome to Secuvia.  
+        I assist security leaders by translating attacker behavior
+        into clear executive decisions.
+        Our analysts are available whenever you need guidance.
+      </p>
+    </div>
   </div>
 </section>
 
 <footer>
-  © 2026 Secuvia.in — Confidential Client Systems
+  <div class="footer-grid">
+    <div>
+      <h4>Secuvia</h4>
+      <a href="about.html">About</a>
+      <a href="blog.html">Blog</a>
+      <a href="login.html">Client Login</a>
+    </div>
+
+    <div>
+      <h4>Platform</h4>
+      <a href="#">Threat Modeling</a>
+      <a href="#">Security Assessments</a>
+      <a href="#">Client Portal</a>
+    </div>
+
+    <div>
+      <h4>Trust</h4>
+      <a href="#">SOC 2</a>
+      <a href="#">ISO 27001</a>
+      <a href="#">Responsible Disclosure</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Secuvia.in — Confidential & Proprietary
+  </div>
 </footer>
 
 <script>
-function login(){
-  gsap.to("#login",{opacity:0,duration:.4,onComplete:()=>{
-    document.getElementById("login").style.display="none";
-    document.getElementById("dashboard").style.display="block";
-    gsap.from("#dashboard",{opacity:0,y:40,duration:.6});
-  }});
-}
+gsap.from(".card",{opacity:0,y:40,stagger:.1,duration:.8,ease:"power3.out"});
+gsap.from(".robot",{opacity:0,y:30,duration:.8,delay:.4});
 </script>
 
 </body>
