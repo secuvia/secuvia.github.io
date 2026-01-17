@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <title>Secuvia</title>
@@ -7,72 +7,52 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
-<script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/three@0.158.0/build/three.min.js"></script>
 
 <style>
 :root{
-  --bg:#f8fafc;
-  --card:rgba(255,255,255,.75);
-  --text:#0f172a;
-  --muted:#64748b;
-  --border:rgba(255,255,255,.35);
-  --accent:#2563eb;
-}
-[data-theme="dark"]{
   --bg:#020617;
-  --card:rgba(2,6,23,.55);
+  --glass:rgba(255,255,255,.08);
+  --border:rgba(255,255,255,.14);
   --text:#e5e7eb;
   --muted:#94a3b8;
-  --border:rgba(255,255,255,.15);
+  --accent:#2563eb;
 }
 *{box-sizing:border-box}
 body{
   margin:0;
   font-family:Inter;
-  background:var(--bg);
+  background:radial-gradient(circle at top,#020617,#000);
   color:var(--text);
-  overflow-x:hidden;
-}
-
-/* ===== GLASS ===== */
-.card,.contact-box,.about-card{
-  backdrop-filter:blur(18px) saturate(140%);
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:22px;
-}
-
-/* ===== WEBGL ===== */
-#bg{position:fixed;inset:0;z-index:-2}
-
-/* ===== CURSOR GLOW ===== */
-.cursor-glow{
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  background:radial-gradient(600px circle at var(--x) var(--y),
-    rgba(37,99,235,.18),
-    transparent 40%);
-  z-index:1;
 }
 
 /* ===== HEADER ===== */
-header{
-  padding:20px 40px;
+.header{
   display:flex;
   justify-content:space-between;
   align-items:center;
+  padding:18px 40px;
   border-bottom:1px solid var(--border);
+  backdrop-filter:blur(14px);
 }
-nav{display:flex;gap:24px}
-.nav-link{
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+}
+.logo img{height:34px}
+.nav{
+  display:flex;
+  gap:24px;
+  align-items:center;
+}
+.nav a{
   color:var(--text);
-  font-weight:600;
   text-decoration:none;
+  font-weight:500;
   position:relative;
 }
-.nav-link::after{
+.nav a::after{
   content:"";
   position:absolute;
   bottom:-6px;left:0;
@@ -80,255 +60,164 @@ nav{display:flex;gap:24px}
   background:var(--accent);
   transition:.3s;
 }
-.nav-link.active::after,
-.nav-link:hover::after{width:100%}
+.nav a:hover::after{width:100%}
+.login-btn{
+  padding:8px 16px;
+  border-radius:999px;
+  background:var(--accent);
+  color:#fff;
+}
 
 /* ===== COMMON ===== */
-#app{min-height:calc(100vh - 80px)}
-.container{max-width:1200px;margin:auto;padding:90px 24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px}
-.tag{
-  font-size:12px;
-  padding:4px 10px;
-  border-radius:999px;
-  background:rgba(37,99,235,.2);
-  color:var(--accent);
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:100px 24px;
 }
-p{color:var(--muted);line-height:1.6}
+.glass{
+  background:var(--glass);
+  border:1px solid var(--border);
+  backdrop-filter:blur(20px);
+  border-radius:24px;
+  padding:32px;
+}
 
 /* ===== ABOUT ===== */
-.about-hero{
-  max-width:720px;
+.about-hero h1{
+  font-size:44px;
+  line-height:1.1;
 }
-.about-hero h1{font-size:44px;line-height:1.1}
 .about-grid{
   margin-top:80px;
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
   gap:32px;
 }
-.about-card{
-  padding:34px;
+
+/* ===== THREAT MODEL ===== */
+.threat-model{
+  margin-top:100px;
+  text-align:center;
 }
-.about-card h3{margin-top:14px}
-.about-number{
-  font-size:28px;
-  font-weight:700;
-  color:var(--accent);
+svg{
+  max-width:700px;
+  width:100%;
+}
+.node{
+  fill:#020617;
+  stroke:var(--accent);
+  stroke-width:2;
+}
+.attack{
+  stroke:rgba(37,99,235,.8);
+  stroke-width:2;
+  stroke-dasharray:6 6;
+  fill:none;
 }
 
-/* ===== CONTACT ===== */
-.contact-grid{
+/* ===== SOCIAL ===== */
+.socials{
+  display:flex;
+  gap:20px;
+  justify-content:center;
+  margin-top:80px;
+}
+.socials a{
+  width:44px;height:44px;
   display:grid;
-  grid-template-columns:1.1fr .9fr;
-  gap:40px;
-}
-@media(max-width:900px){.contact-grid{grid-template-columns:1fr}}
-.field{position:relative}
-.field input,.field textarea{
-  width:100%;
-  padding:16px;
-  border-radius:14px;
+  place-items:center;
+  border-radius:50%;
+  background:var(--glass);
   border:1px solid var(--border);
-  background:transparent;
-  color:var(--text);
+  transition:.3s;
 }
-.field label{
-  position:absolute;
-  left:16px;
-  top:50%;
-  transform:translateY(-50%);
-  color:var(--muted);
-  pointer-events:none;
-  transition:.25s;
-  background:var(--card);
-  padding:0 6px;
-}
-.field input:focus+label,
-.field textarea:focus+label,
-.field input:not(:placeholder-shown)+label,
-.field textarea:not(:placeholder-shown)+label{
-  top:-8px;
-  font-size:12px;
-  color:var(--accent);
-}
-.submit-btn{
+.socials a:hover{
   background:var(--accent);
-  color:#fff;
-  border:none;
-  padding:14px;
-  border-radius:14px;
-  font-weight:600;
-  cursor:pointer;
+  transform:translateY(-4px);
 }
-.submit-btn:hover{transform:translateY(-2px)}
-.submit-btn:active{transform:scale(.97)}
+.socials svg{width:20px;fill:#fff}
+
+/* ===== FOOTER ===== */
+footer{
+  text-align:center;
+  padding:40px;
+  color:var(--muted);
+}
 </style>
 </head>
 
 <body>
-<canvas id="bg"></canvas>
-<div class="cursor-glow"></div>
 
-<header>
-  <strong>Secuvia</strong>
-  <nav>
-    <a href="#home" class="nav-link active">Home</a>
-    <a href="#blog" class="nav-link">Blog</a>
-    <a href="#about" class="nav-link">About</a>
-    <a href="#contact" class="nav-link">Contact</a>
+<header class="header">
+  <div class="logo">
+    <img src="images/secuvia-logo.png" alt="Secuvia Logo">
+    <span>Secuvia</span>
+  </div>
+
+  <nav class="nav">
+    <a href="#">Home</a>
+    <a href="#">Services</a>
+    <a href="#">Blog</a>
+    <a href="#">Contact</a>
+    <a href="#" class="login-btn">Log In</a>
   </nav>
 </header>
 
-<main id="app"></main>
+<main class="container">
+
+  <!-- ABOUT -->
+  <section class="about-hero glass">
+    <h1>Security is not a feature.<br>It’s an adversarial discipline.</h1>
+    <p>
+      At Secuvia, we design security by thinking like attackers,
+      validating every assumption, and modeling real-world threats.
+    </p>
+  </section>
+
+  <!-- THREAT MODEL -->
+  <section class="threat-model">
+    <h2>Threat Model Overview</h2>
+
+    <svg viewBox="0 0 600 400">
+      <!-- Nodes -->
+      <circle class="node" cx="300" cy="80" r="40"/>
+      <text x="300" y="85" text-anchor="middle" fill="#fff">User</text>
+
+      <circle class="node" cx="120" cy="300" r="45"/>
+      <text x="120" y="305" text-anchor="middle" fill="#fff">Attacker</text>
+
+      <circle class="node" cx="300" cy="300" r="45"/>
+      <text x="300" y="305" text-anchor="middle" fill="#fff">API</text>
+
+      <circle class="node" cx="480" cy="300" r="45"/>
+      <text x="480" y="305" text-anchor="middle" fill="#fff">Database</text>
+
+      <!-- Attack paths -->
+      <path class="attack" d="M120 255 L280 115"/>
+      <path class="attack" d="M120 300 L260 300"/>
+      <path class="attack" d="M300 300 L440 300"/>
+    </svg>
+  </section>
+
+  <!-- SOCIAL -->
+  <div class="socials">
+    <a href="#"><svg viewBox="0 0 24 24"><path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm5 5.2c1.9 0 3.4 1.5 3.4 3.4S13.9 14 12 14s-3.4-1.5-3.4-3.4S10.1 7.2 12 7.2zm0 1.6a1.8 1.8 0 100 3.6 1.8 1.8 0 000-3.6z"/></svg></a>
+    <a href="#"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 10v6M8 8v.01M12 10v6M16 12v4"/></svg></a>
+    <a href="#"><svg viewBox="0 0 24 24"><path d="M22 5.9c-.8.4-1.6.6-2.5.8.9-.5 1.5-1.3 1.8-2.3-.8.5-1.7.9-2.7 1.1A4.2 4.2 0 0012 9.5a12 12 0 01-8.7-4.4s-2.6 4.5 3.2 7.4c-.7 0-1.4-.2-2-.5 0 2.3 1.6 4.2 3.7 4.6-.6.2-1.3.2-1.9.1.5 1.8 2.2 3.1 4.2 3.1A8.5 8.5 0 012 19.5 12 12 0 008.5 21c7.8 0 12.1-6.4 12.1-12v-.5z"/></svg></a>
+    <a href="#"><svg viewBox="0 0 24 24"><path d="M23 7s-.2-1.7-.9-2.4c-.9-.9-1.9-.9-2.4-1C16.3 3 12 3 12 3s-4.3 0-7.7.6c-.5.1-1.5.1-2.4 1C1.2 5.3 1 7 1 7S.8 9 .8 11v2c0 2 .2 4 .2 4s.2 1.7.9 2.4c.9.9 2.1.9 2.6 1 1.9.2 7.5.6 7.5.6s4.3 0 7.7-.6c.5-.1 1.5-.1 2.4-1 .7-.7.9-2.4.9-2.4s.2-2 .2-4v-2c0-2-.2-4-.2-4zM9.7 14.6V8.9l5.5 2.9-5.5 2.8z"/></svg></a>
+  </div>
+
+</main>
+
+<footer>
+© 2026 Secuvia — Offensive Security & Research
+</footer>
 
 <script>
-gsap.registerPlugin(ScrollTrigger);
-
-/* ===== CURSOR ===== */
-window.addEventListener("mousemove",e=>{
-  document.documentElement.style.setProperty("--x",e.clientX+"px");
-  document.documentElement.style.setProperty("--y",e.clientY+"px");
-});
-
-/* ===== WEBGL GLASS ===== */
-const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,0.1,1000);
-camera.position.z=4;
-const renderer=new THREE.WebGLRenderer({canvas:bg,alpha:true,antialias:true});
-renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-
-const geometry=new THREE.PlaneGeometry(8,8,128,128);
-const material=new THREE.ShaderMaterial({
-  transparent:true,
-  uniforms:{uTime:{value:0}},
-  vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-  fragmentShader:`
-    uniform float uTime;
-    varying vec2 vUv;
-    float noise(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-    void main(){
-      float n=noise(vUv*12.+uTime*.4);
-      vec3 c=mix(vec3(.15,.35,.85),vec3(.6,.8,1.),n);
-      gl_FragColor=vec4(c,.12);
-    }`
-});
-scene.add(new THREE.Mesh(geometry,material));
-function animate(){
-  material.uniforms.uTime.value+=.01;
-  renderer.render(scene,camera);
-  requestAnimationFrame(animate);
-}
-animate();
-
-/* ===== DATA ===== */
-const POSTS=[
-  {title:"API Security Pitfalls",category:"API",excerpt:"Common API vulnerabilities."},
-  {title:"Bug Bounty Lessons",category:"Bug Bounty",excerpt:"Real-world findings."}
-];
-const app=document.getElementById("app");
-
-/* ===== PAGES ===== */
-function home(){
-  app.innerHTML=`
-  <div class="container">
-    <h1>Security you can trust</h1>
-    <p>Premium audits & research by Secuvia.</p>
-  </div>`;
-}
-
-function blog(){
-  app.innerHTML=`
-  <div class="container">
-    <h1>Insights</h1>
-    <div class="grid">
-      ${POSTS.map(p=>`
-      <div class="card">
-        <span class="tag">${p.category}</span>
-        <h3>${p.title}</h3>
-        <p>${p.excerpt}</p>
-      </div>`).join("")}
-    </div>
-  </div>`;
-  gsap.from(".card",{y:40,opacity:0,stagger:.2,scrollTrigger:{trigger:".grid"}});
-}
-
-function about(){
-  app.innerHTML=`
-  <div class="container">
-    <div class="about-hero">
-      <span class="tag">Our Philosophy</span>
-      <h1>Security is not a feature.<br>It’s a mindset.</h1>
-      <p>
-        Secuvia was built on one principle: real security comes from understanding
-        systems deeply — not from checklists or compliance theater.
-      </p>
-    </div>
-
-    <div class="about-grid">
-      <div class="about-card">
-        <div class="about-number">01</div>
-        <h3>Adversarial Thinking</h3>
-        <p>We approach every system as an attacker would — creatively, patiently,
-        and without assumptions.</p>
-      </div>
-      <div class="about-card">
-        <div class="about-number">02</div>
-        <h3>Signal over Noise</h3>
-        <p>No automated fluff. Every finding is verified, reproducible,
-        and tied to real-world impact.</p>
-      </div>
-      <div class="about-card">
-        <div class="about-number">03</div>
-        <h3>Global Perspective</h3>
-        <p>We operate across industries and regions, adapting security
-        strategies to real threat models.</p>
-      </div>
-      <div class="about-card">
-        <div class="about-number">04</div>
-        <h3>Responsible Disclosure</h3>
-        <p>We believe trust is built through transparency,
-        ethics, and long-term partnerships.</p>
-      </div>
-    </div>
-  </div>`;
-  gsap.from(".about-hero",{y:40,opacity:0,duration:.8});
-  gsap.from(".about-card",{y:40,opacity:0,stagger:.15,scrollTrigger:{trigger:".about-grid"}});
-}
-
-function contact(){
-  app.innerHTML=`
-  <div class="container">
-    <h1>Contact</h1>
-    <div class="contact-grid">
-      <div class="contact-box">
-        <p>Email: contact@secuvia.com</p>
-      </div>
-      <div class="contact-box">
-        <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-          <div class="field"><input placeholder=" " required><label>Name</label></div>
-          <div class="field"><input type="email" placeholder=" " required><label>Email</label></div>
-          <div class="field"><textarea placeholder=" " required></textarea><label>Message</label></div>
-          <button class="submit-btn">Send message</button>
-        </form>
-      </div>
-    </div>
-  </div>`;
-}
-
-/* ===== ROUTER ===== */
-function router(){
-  const p=location.hash.replace("#","")||"home";
-  document.querySelectorAll(".nav-link").forEach(a=>a.classList.remove("active"));
-  document.querySelector(`[href="#${p}"]`)?.classList.add("active");
-  if(p==="home")home();
-  if(p==="blog")blog();
-  if(p==="about")about();
-  if(p==="contact")contact();
-}
-window.addEventListener("hashchange",router);
-router();
+gsap.from(".about-hero",{y:40,opacity:0,duration:1});
+gsap.from(".node",{scale:0,stagger:.2,duration:.6});
+gsap.from(".attack",{strokeDashoffset:200,repeat:-1,duration:4,ease:"linear"});
+gsap.from(".socials a",{y:20,opacity:0,stagger:.1});
 </script>
 
 </body>
