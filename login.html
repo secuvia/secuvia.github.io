@@ -5,133 +5,99 @@
 <title>Login — Secuvia</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --bg: #020617;
-  --card: rgba(255,255,255,0.08);
-  --border: rgba(255,255,255,0.12);
-  --text: #e5e7eb;
-  --muted: #94a3b8;
-  --accent: #38bdf8;
-  --radius: 16px;
-}
-
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: 'Inter', sans-serif;
-  background: radial-gradient(circle at top, #020617, #000);
-  color: var(--text);
+  background: radial-gradient(circle at top,#020617,#000);
+  font-family: Inter, sans-serif;
   display: grid;
   place-items: center;
+  color: #e5e7eb;
 }
 
-.auth-card {
+.card {
   width: 100%;
   max-width: 420px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  backdrop-filter: blur(18px);
-  border-radius: var(--radius);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px;
   padding: 40px;
 }
 
-.logo {
-  text-align: center;
-  margin-bottom: 25px;
-}
-
-.logo img {
-  height: 38px;
-}
-
-h2 {
-  text-align: center;
-  margin-bottom: 8px;
-}
-
-.subtitle {
-  text-align: center;
-  color: var(--muted);
-  margin-bottom: 30px;
+input, button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border-radius: 10px;
+  border: none;
 }
 
 input {
-  width: 100%;
-  padding: 14px 16px;
-  margin-bottom: 15px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
   background: rgba(255,255,255,0.05);
-  color: var(--text);
-  outline: none;
-}
-
-input:focus {
-  border-color: var(--accent);
+  color: #e5e7eb;
+  border: 1px solid rgba(255,255,255,0.12);
 }
 
 button {
-  width: 100%;
-  padding: 14px;
-  border-radius: 12px;
-  border: none;
-  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
-  color: #020617;
+  background: linear-gradient(135deg,#38bdf8,#0ea5e9);
   font-weight: 600;
   cursor: pointer;
-  margin-top: 10px;
 }
 
-.auth-footer {
-  margin-top: 25px;
-  text-align: center;
-  color: var(--muted);
+.oauth button {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+#msg {
+  margin-top: 12px;
   font-size: 14px;
-}
-
-.auth-footer a {
-  color: var(--accent);
-  text-decoration: none;
 }
 </style>
 </head>
 
 <body>
-<div class="auth-card">
-  <div class="logo"><img src="logo.svg"></div>
 
-  <h2>Welcome back</h2>
-  <p class="subtitle">Log in to your account</p>
+<div class="card">
+  <h2>Login</h2>
 
   <div class="oauth">
-    <button>
-      <img src="https://img.icons8.com/color/48/google-logo.png">
-      Continue with Google
-    </button>
-    <button style="margin-top:10px">
-      <img src="https://img.icons8.com/ios-glyphs/30/ffffff/github.png">
-      Continue with GitHub
-    </button>
+    <button>Continue with Google</button>
+    <button style="margin-top:10px">Continue with GitHub</button>
   </div>
 
-  <div class="divider">or</div>
-
-  <form>
-    <input type="email" placeholder="Email address">
-    <input type="password" placeholder="Password">
+  <form id="loginForm">
+    <input id="email" type="email" placeholder="Email" required>
+    <input id="password" type="password" placeholder="Password" required>
     <button>Log In</button>
+    <div id="msg"></div>
   </form>
-
-  <div class="auth-footer">
-    <a href="forgot-password.html">Forgot password?</a><br><br>
-    Don’t have an account? <a href="register.html">Create one</a>
-  </div>
 </div>
 
+<script>
+document.getElementById("loginForm").addEventListener("submit", e => {
+  e.preventDefault();
+
+  const email = email.value;
+  const password = password.value;
+  const msg = document.getElementById("msg");
+
+  if (email === "admin@secuvia.com" && password === "password") {
+    localStorage.setItem("auth","true");
+    msg.style.color = "#22c55e";
+    msg.textContent = "Login successful…";
+    setTimeout(()=>window.location="dashboard.html",700);
+  } else {
+    msg.style.color = "#ef4444";
+    msg.textContent = "Invalid credentials";
+  }
+});
+</script>
 
 </body>
 </html>
+
 
