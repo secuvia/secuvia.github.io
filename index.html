@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Secuvia — Enterprise Cybersecurity</title>
+<title>Secuvia — Enterprise Cybersecurity Platform</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -11,12 +11,12 @@
 <style>
 :root{
   --bg:#020617;
-  --panel:rgba(255,255,255,.08);
+  --panel:rgba(255,255,255,.07);
   --border:rgba(255,255,255,.14);
   --text:#e5e7eb;
   --muted:#94a3b8;
   --accent:#38bdf8;
-  --radius:18px;
+  --radius:16px;
 }
 
 *{box-sizing:border-box}
@@ -26,7 +26,6 @@ body{
   font-family:Inter,sans-serif;
   background:radial-gradient(circle at top,#020617,#000);
   color:var(--text);
-  min-height:100vh;
 }
 
 /* ===== HEADER ===== */
@@ -34,7 +33,7 @@ body{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  padding:24px 72px;
+  padding:26px 80px;
 }
 
 .logo{
@@ -43,7 +42,7 @@ body{
   gap:18px;
 }
 
-.logo img{height:58px}
+.logo img{height:60px}
 
 .logo span{
   font-size:28px;
@@ -52,96 +51,146 @@ body{
 }
 
 .nav a{
-  margin-left:30px;
+  margin-left:34px;
   color:var(--text);
   text-decoration:none;
+  font-size:15px;
   opacity:.85;
 }
+
 .nav a:hover{opacity:1}
+
+/* ===== HERO ===== */
+.hero{
+  padding:140px 100px 100px;
+  max-width:1200px;
+}
+
+.hero h1{
+  font-size:58px;
+  line-height:1.1;
+  letter-spacing:-.02em;
+}
+
+.hero p{
+  margin-top:22px;
+  font-size:18px;
+  color:var(--muted);
+  max-width:620px;
+}
+
+/* ===== PRODUCT BOXES ===== */
+.products{
+  padding:120px 100px;
+}
+
+.products h2{
+  font-size:40px;
+  margin-bottom:14px;
+}
+
+.products p{
+  color:var(--muted);
+  max-width:640px;
+}
+
+.product-grid{
+  margin-top:60px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:32px;
+}
+
+.product{
+  background:linear-gradient(
+    180deg,
+    rgba(255,255,255,.10),
+    rgba(255,255,255,.03)
+  );
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:36px;
+  backdrop-filter:blur(20px);
+  transition:.35s ease;
+}
+
+.product:hover{
+  transform:translateY(-6px);
+  box-shadow:0 25px 60px rgba(0,0,0,.45);
+}
+
+.product h3{
+  margin-bottom:10px;
+  font-size:20px;
+}
+
+.product p{
+  font-size:15px;
+  color:var(--muted);
+  line-height:1.6;
+}
 
 /* ===== DASHBOARD PREVIEW ===== */
 .dashboard{
-  padding:120px 90px;
+  padding:120px 100px;
+  background:rgba(255,255,255,.02);
 }
 
-.dashboard h1{
-  font-size:44px;
-  margin-bottom:8px;
+.dashboard h2{
+  font-size:40px;
+  margin-bottom:14px;
 }
 
 .dashboard p{
   color:var(--muted);
-  max-width:600px;
+  max-width:640px;
 }
 
-.cards{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:30px;
+.dashboard-grid{
   margin-top:60px;
-}
-
-.card{
-  background:linear-gradient(
-    180deg,
-    rgba(255,255,255,.10),
-    rgba(255,255,255,.04)
-  );
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:32px;
-  backdrop-filter:blur(24px);
-}
-
-.card h3{margin-bottom:6px}
-.card p{color:var(--muted);font-size:14px}
-
-/* ===== 3D ROBOT ASSISTANT ===== */
-.robot{
-  margin-top:80px;
-  display:flex;
-  gap:26px;
-  align-items:flex-start;
-  max-width:700px;
-}
-
-.robot-3d{
-  width:90px;
-  height:90px;
-  border-radius:22px;
-  background:
-    radial-gradient(circle at top left,#5fd0ff,#1e293b);
-  box-shadow:
-    0 30px 60px rgba(0,0,0,.6),
-    inset 0 0 20px rgba(255,255,255,.25);
   display:grid;
-  place-items:center;
-  font-size:38px;
-  transform:
-    perspective(600px)
-    rotateX(12deg)
-    rotateY(-18deg);
-  transition:.4s ease;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:28px;
 }
 
-.robot-3d:hover{
-  transform:
-    perspective(600px)
-    rotateX(0deg)
-    rotateY(0deg)
-    scale(1.05);
+.dash-card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:28px;
 }
 
-.robot-text p{
+.dash-card h4{
+  margin-bottom:6px;
+  font-size:16px;
+}
+
+.dash-card span{
+  font-size:13px;
   color:var(--muted);
+}
+
+/* ===== CISO SECTION ===== */
+.ciso{
+  padding:120px 100px;
+  max-width:900px;
+}
+
+.ciso h2{
+  font-size:38px;
+}
+
+.ciso p{
+  margin-top:20px;
+  color:var(--muted);
+  font-size:17px;
   line-height:1.7;
 }
 
 /* ===== FOOTER ===== */
 footer{
-  margin-top:140px;
   border-top:1px solid var(--border);
-  padding:60px 80px 40px;
+  padding:70px 100px 40px;
 }
 
 .footer-grid{
@@ -183,84 +232,127 @@ footer a:hover{color:var(--accent)}
     <span>Secuvia</span>
   </div>
   <nav class="nav">
-    <a href="#">Services</a>
-    <a href="#">Threat Models</a>
-    <a href="#">Portal</a>
+    <a href="#">Platform</a>
+    <a href="#">Products</a>
+    <a href="#">Insights</a>
+    <a href="login.html">Login</a>
   </nav>
 </header>
 
-<section class="dashboard">
-  <h1>Executive Security Overview</h1>
+<section class="hero">
+  <h1>
+    Cybersecurity decisions<br>
+    built for executive leadership
+  </h1>
   <p>
-    A centralized view of organizational risk,
-    attacker exposure, and compliance readiness —
-    built for security leadership.
+    Secuvia helps CISOs and security teams identify real attack paths,
+    quantify business risk, and communicate security posture
+    in a language leadership understands.
+  </p>
+</section>
+
+<section class="products">
+  <h2>Security Products</h2>
+  <p>
+    Analyst-led security services designed for modern organizations,
+    from fast-growing startups to regulated enterprises.
   </p>
 
-  <div class="cards">
-    <div class="card">
-      <h3>Risk Posture</h3>
-      <p>Prioritized by exploitability and business impact.</p>
+  <div class="product-grid">
+    <div class="product">
+      <h3>Attack Surface Management</h3>
+      <p>Continuous discovery and monitoring of externally exposed assets and misconfigurations.</p>
     </div>
-    <div class="card">
-      <h3>Attack Surface</h3>
-      <p>Externally exposed assets continuously evaluated.</p>
-    </div>
-    <div class="card">
-      <h3>Compliance Alignment</h3>
-      <p>SOC 2 · ISO 27001 · Audit-ready evidence.</p>
-    </div>
-    <div class="card">
-      <h3>Analyst Oversight</h3>
-      <p>Human-verified findings — no scanner noise.</p>
-    </div>
-  </div>
 
-  <div class="robot">
-    <div class="robot-3d">🤖</div>
-    <div class="robot-text">
-      <p>
-        Welcome to Secuvia.  
-        I assist security leaders by translating attacker behavior
-        into clear executive decisions.
-        Our analysts are available whenever you need guidance.
-      </p>
+    <div class="product">
+      <h3>Application Security Testing</h3>
+      <p>Manual penetration testing focused on business logic, APIs, and real attacker behavior.</p>
+    </div>
+
+    <div class="product">
+      <h3>Threat Modeling</h3>
+      <p>Structured attacker simulations mapping vulnerabilities to impact and likelihood.</p>
+    </div>
+
+    <div class="product">
+      <h3>Compliance Readiness</h3>
+      <p>SOC 2 and ISO-aligned assessments with audit-ready documentation.</p>
     </div>
   </div>
+</section>
+
+<section class="dashboard">
+  <h2>Dashboard Preview</h2>
+  <p>
+    A centralized view of organizational risk, remediation progress,
+    and compliance alignment.
+  </p>
+
+  <div class="dashboard-grid">
+    <div class="dash-card">
+      <h4>Overall Risk</h4>
+      <span>Prioritized by exploitability & impact</span>
+    </div>
+    <div class="dash-card">
+      <h4>Active Findings</h4>
+      <span>Human-verified vulnerabilities</span>
+    </div>
+    <div class="dash-card">
+      <h4>Attack Paths</h4>
+      <span>Chained exploitation scenarios</span>
+    </div>
+    <div class="dash-card">
+      <h4>Compliance Status</h4>
+      <span>SOC 2 · ISO 27001</span>
+    </div>
+  </div>
+</section>
+
+<section class="ciso">
+  <h2>Designed for CISOs</h2>
+  <p>
+    Secuvia does not produce scanner noise or inflated severity scores.
+    Every finding is evaluated by experienced analysts and mapped to
+    business impact, attacker feasibility, and remediation effort.
+  </p>
+  <p>
+    Our reports and dashboards are built to support board discussions,
+    regulatory audits, and informed security investment decisions.
+  </p>
 </section>
 
 <footer>
   <div class="footer-grid">
     <div>
-      <h4>Secuvia</h4>
+      <h4>Company</h4>
       <a href="about.html">About</a>
       <a href="blog.html">Blog</a>
-      <a href="login.html">Client Login</a>
+      <a href="login.html">Login</a>
     </div>
 
     <div>
       <h4>Platform</h4>
+      <a href="#">Products</a>
+      <a href="#">Dashboard</a>
       <a href="#">Threat Modeling</a>
-      <a href="#">Security Assessments</a>
-      <a href="#">Client Portal</a>
     </div>
 
     <div>
       <h4>Trust</h4>
-      <a href="#">SOC 2</a>
-      <a href="#">ISO 27001</a>
+      <a href="#">Security</a>
       <a href="#">Responsible Disclosure</a>
+      <a href="#">Compliance</a>
     </div>
   </div>
 
   <div class="footer-bottom">
-    © 2026 Secuvia.in — Confidential & Proprietary
+    © 2026 Secuvia.in — Enterprise Cybersecurity
   </div>
 </footer>
 
 <script>
-gsap.from(".card",{opacity:0,y:40,stagger:.1,duration:.8,ease:"power3.out"});
-gsap.from(".robot",{opacity:0,y:30,duration:.8,delay:.4});
+gsap.from(".product",{opacity:0,y:30,stagger:.1,duration:.7});
+gsap.from(".dash-card",{opacity:0,y:30,stagger:.08,duration:.7,delay:.3});
 </script>
 
 </body>
