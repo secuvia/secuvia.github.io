@@ -1,5 +1,6 @@
+<script>
 /* ===============================
-   SCROLL REVEAL
+   SCROLL REVEAL ANIMATION
 ================================ */
 const reveals = document.querySelectorAll(".reveal");
 
@@ -16,20 +17,25 @@ window.addEventListener("scroll", revealOnScroll);
 revealOnScroll();
 
 /* ===============================
-   AUTO DARK / LIGHT MODE
+   DARK / LIGHT MODE (ADVANCED)
 ================================ */
 const toggle = document.getElementById("themeToggle");
+const root = document.documentElement;
+
+// Detect system preference
 const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 
-document.documentElement.setAttribute(
-  "data-theme",
-  localStorage.getItem("theme") || (prefersDark ? "dark" : "light")
-);
+// Load saved theme OR system theme
+const savedTheme = localStorage.getItem("theme");
+const initialTheme = savedTheme || (prefersDark ? "dark" : "light");
 
-toggle.addEventListener("click", () => {
-  const theme = document.documentElement.getAttribute("data-theme");
-  const newTheme = theme === "dark" ? "light" : "dark";
-  document.documentElement.setAttribute("data-theme", newTheme);
+root.setAttribute("data-theme", initialTheme);
+toggle.checked = initialTheme === "light";
+
+// Toggle theme
+toggle.addEventListener("change", () => {
+  const newTheme = toggle.checked ? "light" : "dark";
+  root.setAttribute("data-theme", newTheme);
   localStorage.setItem("theme", newTheme);
 });
-
+</script>
