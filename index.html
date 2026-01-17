@@ -293,6 +293,19 @@ lottie.loadAnimation({
   path: "https://assets2.lottiefiles.com/packages/lf20_3vbOcw.json"
 });
 </script>
+  
+<script>
+document.querySelectorAll('a[href="login.html"]').forEach(link => {
+  link.addEventListener("click", e => {
+    e.preventDefault();
+    document.body.style.transition = "opacity 0.4s ease";
+    document.body.style.opacity = 0;
+    setTimeout(() => {
+      window.location = link.href;
+    }, 400);
+  });
+});
+</script>
 
 </body>
 </html>
