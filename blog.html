@@ -4,39 +4,29 @@
 <meta charset="UTF-8">
 <title>Insights | Secuvia</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 body{margin:0;font-family:Inter;background:#f8fafc;color:#0f172a}
-.container{max-width:1200px;margin:auto;padding:60px 24px}
+.container{max-width:1200px;margin:auto;padding:70px 24px}
 
-h1{text-align:center;font-size:42px;margin-bottom:10px}
-p.lead{text-align:center;color:#64748b;margin-bottom:40px}
+h1{text-align:center;font-size:42px}
+.lead{text-align:center;color:#64748b;margin-bottom:50px}
 
-/* FILTERS */
-.filters{
-  display:flex;
-  justify-content:center;
-  gap:14px;
-  margin-bottom:50px;
-}
-
+/* Filters */
+.filters{display:flex;justify-content:center;gap:14px;margin-bottom:50px}
 .filters button{
-  border:1px solid #e2e8f0;
-  background:#fff;
   padding:8px 18px;
   border-radius:999px;
-  font-weight:600;
+  border:1px solid #e2e8f0;
+  background:#fff;
   cursor:pointer;
+  font-weight:600;
 }
+.filters .active{background:#2563eb;color:#fff;border-color:#2563eb}
 
-.filters button.active{
-  background:#2563eb;
-  color:#fff;
-  border-color:#2563eb;
-}
-
-/* GRID */
+/* Grid */
 .grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
@@ -45,39 +35,34 @@ p.lead{text-align:center;color:#64748b;margin-bottom:40px}
 
 .card{
   background:#fff;
-  border:1px solid #e2e8f0;
-  border-radius:16px;
+  border-radius:18px;
   padding:26px;
-  transition:.3s;
+  border:1px solid #e2e8f0;
+  transition:.35s;
 }
-
 .card:hover{
   transform:translateY(-6px);
-  box-shadow:0 20px 40px rgba(15,23,42,.08);
+  box-shadow:0 25px 45px rgba(0,0,0,.08);
 }
 
 .tag{
+  display:inline-block;
   font-size:12px;
   font-weight:700;
-  color:#2563eb;
-  background:rgba(37,99,235,.1);
-  padding:4px 10px;
+  padding:4px 12px;
   border-radius:999px;
+  background:#dbeafe;
+  color:#2563eb;
 }
 
-.card h3{margin:14px 0 10px}
+.card h3{margin:14px 0 8px}
 .card p{color:#64748b}
-
-.meta{
-  font-size:13px;
-  color:#64748b;
-  margin:14px 0;
-}
+.meta{font-size:13px;color:#64748b;margin:14px 0}
 
 .card a{
-  text-decoration:none;
   font-weight:600;
   color:#2563eb;
+  text-decoration:none;
 }
 </style>
 </head>
@@ -86,7 +71,7 @@ p.lead{text-align:center;color:#64748b;margin-bottom:40px}
 
 <div class="container">
   <h1>Insights & Research</h1>
-  <p class="lead">Security research, audits, and real-world findings from Secuvia.</p>
+  <p class="lead">Security research, audits & real-world findings from Secuvia.</p>
 
   <div class="filters">
     <button class="active" data-filter="All">All</button>
@@ -98,7 +83,6 @@ p.lead{text-align:center;color:#64748b;margin-bottom:40px}
   <div class="grid" id="blogGrid"></div>
 </div>
 
-<!-- BLOG DATA -->
 <script src="js/posts.js"></script>
 
 <script>
@@ -106,10 +90,10 @@ const grid = document.getElementById("blogGrid");
 const buttons = document.querySelectorAll(".filters button");
 
 function render(filter){
-  grid.innerHTML = "";
-  POSTS.filter(p => filter==="All" || p.category===filter)
+  grid.innerHTML="";
+  POSTS.filter(p=>filter==="All"||p.category===filter)
        .forEach(p=>{
-    grid.innerHTML += `
+    grid.innerHTML+=`
       <article class="card">
         <span class="tag">${p.category}</span>
         <h3>${p.title}</h3>
@@ -125,7 +109,7 @@ buttons.forEach(btn=>{
     buttons.forEach(b=>b.classList.remove("active"));
     btn.classList.add("active");
     render(btn.dataset.filter);
-  };
+  }
 });
 
 render("All");
