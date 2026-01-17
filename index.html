@@ -24,20 +24,44 @@
 </head>
 <body>
 
-<!-- Header -->
-<header>
+<header class="main-header">
   <div class="container header-container">
+
+    <!-- Logo -->
     <img src="images/secuvia-logo.png" alt="Secuvia Logo" class="logo">
-    <nav>
+
+    <!-- Navigation -->
+    <nav class="nav-links">
       <a href="#hero">Home</a>
       <a href="#services">Services</a>
       <a href="#blog">Blog</a>
       <a href="#contactModal">Contact</a>
     </nav>
-  </div>
-  <button id="themeToggle" aria-label="Toggle Theme">🌙</button>
 
+    <!-- Right Side -->
+    <div class="header-right">
+
+      <!-- Security Badge -->
+      <div class="security-badge">
+        <img src="images/icons/security-shield.png" alt="Security Verified">
+        <span>Security Verified</span>
+      </div>
+
+      <!-- Theme Toggle -->
+      <div class="theme-switch">
+        <input type="checkbox" id="themeToggle">
+        <label for="themeToggle" class="toggle">
+          <span class="icon sun">☀️</span>
+          <span class="icon moon">🌙</span>
+          <span class="ball"></span>
+        </label>
+      </div>
+
+    </div>
+
+  </div>
 </header>
+
 
 <!-- Hero Section -->
 <section id="hero" class="hero">
