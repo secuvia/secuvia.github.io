@@ -8,14 +8,53 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-body{margin:0;font-family:Inter;background:#f8fafc;color:#0f172a}
-.container{max-width:1200px;margin:auto;padding:70px 24px}
+body{
+  margin:0;
+  font-family:Inter;
+  background:#f8fafc;
+  color:#0f172a;
+}
 
-h1{text-align:center;font-size:42px}
-.lead{text-align:center;color:#64748b;margin-bottom:50px}
+/* HEADER */
+header{
+  background:#fff;
+  border-bottom:1px solid #e2e8f0;
+  padding:22px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+header a{
+  text-decoration:none;
+  font-weight:600;
+  color:#2563eb;
+}
 
-/* Filters */
-.filters{display:flex;justify-content:center;gap:14px;margin-bottom:50px}
+/* CONTAINER */
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:70px 24px;
+}
+
+h1{
+  text-align:center;
+  font-size:42px;
+  margin-bottom:10px;
+}
+.lead{
+  text-align:center;
+  color:#64748b;
+  margin-bottom:50px;
+}
+
+/* FILTERS */
+.filters{
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  margin-bottom:50px;
+}
 .filters button{
   padding:8px 18px;
   border-radius:999px;
@@ -24,15 +63,18 @@ h1{text-align:center;font-size:42px}
   cursor:pointer;
   font-weight:600;
 }
-.filters .active{background:#2563eb;color:#fff;border-color:#2563eb}
+.filters .active{
+  background:#2563eb;
+  color:#fff;
+  border-color:#2563eb;
+}
 
-/* Grid */
+/* GRID */
 .grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
   gap:28px;
 }
-
 .card{
   background:#fff;
   border-radius:18px;
@@ -44,9 +86,7 @@ h1{text-align:center;font-size:42px}
   transform:translateY(-6px);
   box-shadow:0 25px 45px rgba(0,0,0,.08);
 }
-
 .tag{
-  display:inline-block;
   font-size:12px;
   font-weight:700;
   padding:4px 12px;
@@ -54,65 +94,199 @@ h1{text-align:center;font-size:42px}
   background:#dbeafe;
   color:#2563eb;
 }
-
 .card h3{margin:14px 0 8px}
 .card p{color:#64748b}
-.meta{font-size:13px;color:#64748b;margin:14px 0}
-
+.meta{
+  font-size:13px;
+  color:#64748b;
+  margin:14px 0;
+}
 .card a{
   font-weight:600;
   color:#2563eb;
   text-decoration:none;
+}
+
+/* POST PAGE */
+.post{
+  max-width:820px;
+  margin:auto;
+}
+.post h1{
+  text-align:left;
+  margin-bottom:12px;
+}
+.post .meta{
+  margin-bottom:40px;
+}
+.post p{
+  line-height:1.8;
+  color:#334155;
+}
+pre{
+  background:#020617;
+  color:#e5e7eb;
+  padding:18px;
+  border-radius:12px;
+  overflow:auto;
+  margin:24px 0;
+}
+.back{
+  margin-top:50px;
+}
+.back a{
+  font-weight:600;
+  color:#2563eb;
+  text-decoration:none;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:30px;
+  color:#64748b;
+  border-top:1px solid #e2e8f0;
+  background:#fff;
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
-  <h1>Insights & Research</h1>
-  <p class="lead">Security research, audits & real-world findings from Secuvia.</p>
+<header>
+  <strong>Secuvia</strong>
+  <a href="blog.html">Insights</a>
+</header>
 
-  <div class="filters">
-    <button class="active" data-filter="All">All</button>
-    <button data-filter="Research">Research</button>
-    <button data-filter="API">API</button>
-    <button data-filter="Bug Bounty">Bug Bounty</button>
-  </div>
+<div id="app"></div>
 
-  <div class="grid" id="blogGrid"></div>
-</div>
-
-<script src="js/posts.js"></script>
+<footer>
+  © 2026 Secuvia · Security Research & Audits
+</footer>
 
 <script>
-const grid = document.getElementById("blogGrid");
-const buttons = document.querySelectorAll(".filters button");
+/* ================= BLOG DATABASE ================= */
+const POSTS = [
+  {
+    id:"reading-js",
+    title:"Reading JavaScript Like a Security Researcher",
+    excerpt:"How hackers analyze JavaScript to uncover hidden APIs and vulnerabilities.",
+    category:"Research",
+    date:"Jan 5, 2026",
+    readTime:"8 min read",
+    content:`
+      <p>JavaScript often exposes business logic, hidden APIs and authorization flaws.</p>
 
-function render(filter){
-  grid.innerHTML="";
-  POSTS.filter(p=>filter==="All"||p.category===filter)
-       .forEach(p=>{
-    grid.innerHTML+=`
-      <article class="card">
-        <span class="tag">${p.category}</span>
-        <h3>${p.title}</h3>
-        <p>${p.excerpt}</p>
-        <div class="meta">${p.readTime} · ${p.date}</div>
-        <a href="post.html?id=${p.id}">Read article →</a>
-      </article>`;
-  });
+      <h3>What Hackers Look For</h3>
+      <p>Endpoints, feature flags, role checks and secrets.</p>
+
+      <pre><code>fetch("/api/admin/users")</code></pre>
+
+      <p>If it runs in the browser, attackers will see it.</p>
+    `
+  },
+  {
+    id:"api-auth-mistakes",
+    title:"Common API Authentication Mistakes",
+    excerpt:"Real-world API vulnerabilities found during security audits.",
+    category:"API",
+    date:"Dec 18, 2025",
+    readTime:"6 min read",
+    content:`
+      <p>Broken object-level authorization is the #1 API issue.</p>
+
+      <pre><code>GET /api/users/123</code></pre>
+
+      <p>Always validate ownership server-side.</p>
+    `
+  },
+  {
+    id:"recon-workflow-2025",
+    title:"My Complete Recon Workflow (2025)",
+    excerpt:"A battle-tested recon workflow for bug bounty hunters.",
+    category:"Bug Bounty",
+    date:"Nov 20, 2025",
+    readTime:"12 min read",
+    medium:"https://medium.com/@Purushothamr/️-️-my-complete-recon-workflow-for-bug-bounty-hunting-2025-edition-587b903385c0"
+  }
+];
+
+/* ================= ROUTER ================= */
+const app = document.getElementById("app");
+const params = new URLSearchParams(location.search);
+const id = params.get("id");
+
+/* ================= DETAIL PAGE ================= */
+if(id){
+  const post = POSTS.find(p=>p.id===id);
+
+  if(post?.medium){
+    location.href = post.medium;
+  }
+
+  if(!post){
+    app.innerHTML="<div class='container'><h1>Not found</h1></div>";
+  }else{
+    app.innerHTML=`
+      <div class="container post">
+        <h1>${post.title}</h1>
+        <div class="meta">${post.date} · ${post.readTime}</div>
+        ${post.content}
+        <div class="back">
+          <a href="blog.html">← Back to Insights</a>
+        </div>
+      </div>
+    `;
+  }
 }
 
-buttons.forEach(btn=>{
-  btn.onclick=()=>{
-    buttons.forEach(b=>b.classList.remove("active"));
-    btn.classList.add("active");
-    render(btn.dataset.filter);
-  }
-});
+/* ================= LIST PAGE ================= */
+else{
+  app.innerHTML=`
+    <div class="container">
+      <h1>Insights & Research</h1>
+      <p class="lead">Security research, audits & real-world findings from Secuvia.</p>
 
-render("All");
+      <div class="filters">
+        <button class="active" data-filter="All">All</button>
+        <button data-filter="Research">Research</button>
+        <button data-filter="API">API</button>
+        <button data-filter="Bug Bounty">Bug Bounty</button>
+      </div>
+
+      <div class="grid" id="grid"></div>
+    </div>
+  `;
+
+  const grid=document.getElementById("grid");
+  const buttons=document.querySelectorAll(".filters button");
+
+  function render(filter){
+    grid.innerHTML="";
+    POSTS.filter(p=>filter==="All"||p.category===filter)
+      .forEach(p=>{
+        grid.innerHTML+=`
+          <article class="card">
+            <span class="tag">${p.category}</span>
+            <h3>${p.title}</h3>
+            <p>${p.excerpt}</p>
+            <div class="meta">${p.readTime} · ${p.date}</div>
+            <a href="blog.html?id=${p.id}">Read article →</a>
+          </article>
+        `;
+      });
+  }
+
+  buttons.forEach(b=>{
+    b.onclick=()=>{
+      buttons.forEach(x=>x.classList.remove("active"));
+      b.classList.add("active");
+      render(b.dataset.filter);
+    }
+  });
+
+  render("All");
+}
 </script>
 
 </body>
