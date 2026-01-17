@@ -8,6 +8,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
 
 <style>
+:root{
+  --primary:#38bdf8;
+  --danger:#ef4444;
+}
+
+*{box-sizing:border-box}
+
 body{
   margin:0;
   min-height:100vh;
@@ -17,6 +24,7 @@ body{
   font-family:Inter,sans-serif;
   color:#e5e7eb;
 }
+
 .card{
   width:100%;
   max-width:420px;
@@ -24,68 +32,158 @@ body{
   background:rgba(255,255,255,.08);
   border:1px solid rgba(255,255,255,.12);
   border-radius:16px;
+  backdrop-filter:blur(12px);
+  animation:fadeUp .8s ease;
 }
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:none}
+}
+
+/* LOGO */
+.logo{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:24px;
+}
+
+.logo img{
+  width:38px;
+}
+
+.logo span{
+  font-size:22px;
+  font-weight:600;
+}
+
+/* INPUTS */
 input,button{
   width:100%;
   padding:14px;
   margin-top:12px;
   border-radius:10px;
   border:none;
+  transition:.3s;
 }
+
 input{
   background:rgba(255,255,255,.05);
   border:1px solid rgba(255,255,255,.12);
   color:#e5e7eb;
 }
+
+input:focus{
+  outline:none;
+  border-color:var(--primary);
+  box-shadow:0 0 0 2px rgba(56,189,248,.25);
+}
+
+/* BUTTON */
 button{
-  background:linear-gradient(135deg,#38bdf8,#0ea5e9);
+  background:linear-gradient(135deg,var(--primary),#0ea5e9);
   font-weight:600;
   cursor:pointer;
 }
+
+button:hover{
+  transform:translateY(-1px);
+  box-shadow:0 8px 30px rgba(56,189,248,.35);
+}
+
 .back{
   background:transparent;
   border:1px solid rgba(255,255,255,.2);
-  margin-bottom:16px;
+  margin-bottom:20px;
 }
-#msg{margin-top:12px;font-size:14px}
+
+.links{
+  display:flex;
+  justify-content:space-between;
+  margin-top:14px;
+  font-size:14px;
+}
+
+.links a{
+  color:#93c5fd;
+  text-decoration:none;
+}
+
+.links a:hover{
+  text-decoration:underline;
+}
+
+#msg{
+  margin-top:14px;
+  font-size:14px;
+  animation:shake .3s ease;
+}
+
+@keyframes shake{
+  0%,100%{transform:none}
+  25%{transform:translateX(-4px)}
+  75%{transform:translateX(4px)}
+}
 </style>
 </head>
 
 <body>
+
 <div class="card">
 
 <button class="back" onclick="location.href='index.html'">← Home</button>
 
-<h2>Login</h2>
+<!-- LOGO -->
+<div class="logo">
+  <img src="images/secuvia-logo.png" alt="Secuvia">
+  <span>Secuvia</span>
+</div>
+
+<h2 style="text-align:center;margin-bottom:10px">Login</h2>
 
 <input id="email" type="email" placeholder="Email" required>
 <input id="password" type="password" placeholder="Password" required>
 
 <button onclick="login()">Log In</button>
+
+<div class="links">
+  <a href="signup.html">Create account</a>
+  <a href="forgot.html">Forgot password?</a>
+</div>
+
 <div id="msg"></div>
 
 </div>
 
 <script>
 async function login(){
-  const email = document.getElementById("email").value;
+  const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
   const msg = document.getElementById("msg");
 
-  const res = await fetch("images/<>/api/login.php",{
-    method:"POST",
-    headers:{ "Content-Type":"application/json" },
-    body:JSON.stringify({email,password})
-  });
+  msg.textContent="";
+  
+  try{
+    const res = await fetch("images/<>/api/login.php",{
+      method:"POST",
+      headers:{ "Content-Type":"application/json" },
+      body:JSON.stringify({email,password})
+    });
 
-  const data = await res.json();
+    const data = await res.json();
 
-  if(res.ok){
-    localStorage.setItem("token",data.token);
-    location.href = data.role==="admin" ? "admin.html" : "dashboard.html";
-  }else{
-    msg.style.color="#ef4444";
-    msg.textContent="Invalid email or password";
+    if(res.ok){
+      localStorage.setItem("token",data.token);
+      location.href = data.role==="admin" ? "admin.html" : "dashboard.html";
+    }else{
+      msg.style.color="var(--danger)";
+      msg.textContent="Invalid email or password";
+    }
+  }catch{
+    msg.style.color="var(--danger)";
+    msg.textContent="Server not reachable";
   }
 }
 </script>
