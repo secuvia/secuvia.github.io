@@ -382,3 +382,67 @@ a {
   opacity: 1;
   transform: scale(1.2);
 }
+
+/* navagation MODE */
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #111;
+}
+
+.nav-links {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 50px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  background: rgba(0,0,0,0.6);
+  z-index: 1000;
+}
+
+.nav-links a, .login-btn {
+  position: relative;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  color: #fff;
+  padding: 5px 0;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.login-btn {
+  margin-left: auto;
+  background: #00f5a0;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  color: #111;
+  font-weight: bold;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.login-btn:hover {
+  transform: scale(1.05);
+  background: #00d9f5;
+}
+
+/* Active underline */
+.nav-underline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg, #00f5a0, #00d9f5);
+  transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.nav-links a:hover {
+  color: #00f5a0;
+}
