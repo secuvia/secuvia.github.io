@@ -16,35 +16,31 @@ body {
   text-decoration: none;
   transition: 0.3s;
 }
-
 .button:hover {
   background: #0ea5e9;
   transform: translateY(-2px);
 }
 
-/* Hero */
+/* Hero Section */
 .hero {
   text-align: center;
   padding: 100px 20px;
   background: linear-gradient(135deg, #0f172a, #1e293b);
 }
-
 .hero img {
   width: 250px;
   margin-bottom: 20px;
 }
-
 .hero h2 {
   font-size: 42px;
   color: #38bdf8;
 }
-
 .hero p {
   font-size: 20px;
   margin: 15px 0 30px;
 }
 
-/* Card */
+/* Card Section */
 .card {
   background: #1e293b;
   padding: 30px;
@@ -53,12 +49,11 @@ body {
   box-shadow: 0 10px 25px rgba(0,0,0,0.2);
   transition: transform 0.3s;
 }
-
 .card:hover {
   transform: translateY(-5px);
 }
 
-/* Social icons */
+/* Social Icons */
 .socials img {
   width: 32px;
   margin: 0 10px;
@@ -68,7 +63,7 @@ body {
   transform: scale(1.2);
 }
 
-/* WhatsApp floating button */
+/* WhatsApp Floating */
 .whatsapp-float {
   position: fixed;
   bottom: 20px;
@@ -80,17 +75,16 @@ body {
   height: 60px;
 }
 
-/* Contact Form Modal */
+/* Contact Modal */
 .modal {
-  display: none; 
-  position: fixed; 
-  z-index: 2000; 
+  display: none;
+  position: fixed;
+  z-index: 2000;
   left: 0; top: 0;
   width: 100%; height: 100%;
   overflow: auto;
   background: rgba(0,0,0,0.8);
 }
-
 .modal-content {
   background: #1e293b;
   margin: 10% auto;
@@ -99,7 +93,6 @@ body {
   width: 90%; max-width: 500px;
   color: #e5e7eb;
 }
-
 .modal-content input, .modal-content textarea {
   width: 100%;
   padding: 12px;
