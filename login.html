@@ -50,14 +50,8 @@ body{
   margin-bottom:24px;
 }
 
-.logo img{
-  width:38px;
-}
-
-.logo span{
-  font-size:22px;
-  font-weight:600;
-}
+.logo img{width:38px}
+.logo span{font-size:22px;font-weight:600}
 
 /* INPUTS */
 input,button{
@@ -93,6 +87,24 @@ button:hover{
   box-shadow:0 8px 30px rgba(56,189,248,.35);
 }
 
+.oauth-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  font-weight:500;
+}
+
+.oauth-google{
+  background:#fff;
+  color:#000;
+}
+
+.oauth-github{
+  background:#111;
+  color:#fff;
+}
+
 .back{
   background:transparent;
   border:1px solid rgba(255,255,255,.2);
@@ -111,9 +123,7 @@ button:hover{
   text-decoration:none;
 }
 
-.links a:hover{
-  text-decoration:underline;
-}
+.links a:hover{text-decoration:underline}
 
 #msg{
   margin-top:14px;
@@ -133,7 +143,7 @@ button:hover{
 
 <div class="card">
 
-<button class="back" onclick="location.href='index.html'">← Home</button>
+<button class="back" onclick="location.href='index.html'">Home</button>
 
 <!-- LOGO -->
 <div class="logo">
@@ -142,6 +152,17 @@ button:hover{
 </div>
 
 <h2 style="text-align:center;margin-bottom:10px">Login</h2>
+
+<!-- OAUTH BUTTONS -->
+<div style="margin-bottom:20px">
+  <button class="oauth-btn oauth-google" onclick="oauth('google')">
+    <img src="images/google.svg" width="18"> Continue with Google
+  </button>
+
+  <button class="oauth-btn oauth-github" onclick="oauth('github')" style="margin-top:10px">
+    <img src="images/github.svg" width="18"> Continue with GitHub
+  </button>
+</div>
 
 <input id="email" type="email" placeholder="Email" required>
 <input id="password" type="password" placeholder="Password" required>
@@ -162,9 +183,8 @@ async function login(){
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
   const msg = document.getElementById("msg");
-
   msg.textContent="";
-  
+
   try{
     const res = await fetch("images/<>/api/login.php",{
       method:"POST",
@@ -185,6 +205,10 @@ async function login(){
     msg.style.color="var(--danger)";
     msg.textContent="Server not reachable";
   }
+}
+
+function oauth(provider){
+  location.href = `api/oauth_${provider}.php`;
 }
 </script>
 
