@@ -231,4 +231,32 @@ ul.social-network li {
 .trust-badges {
   text-align: center;
   marg
+/* Footer icon links */
+.footer-icons img {
+  width: 18px;
+  height: 18px;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+/* Social image icons */
+.footer-img-icons img {
+  width: 22px;
+  height: 22px;
+  transition: transform 0.3s ease;
+}
+
+.footer-img-icons li a {
+  width: 42px;
+  height: 42px;
+  background: #1e293b;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-img-icons li a:hover img {
+  transform: scale(1.2);
+}
 
