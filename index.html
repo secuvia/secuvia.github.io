@@ -98,51 +98,101 @@
   });
 </script>
 
-<!-- Premium Footer -->
-<footer class="footer">
-  <div class="footer-container">
-    <!-- About -->
-    <div class="footer-about">
-      <img src="images/secuvia-logo.png" alt="Secuvia Logo" class="footer-logo">
-      <p>Secuvia helps startups find and fix security vulnerabilities before hackers exploit them. Stay secure, stay confident.</p>
-    </div>
+<!-- SECUVIA FOOTER -->
+<footer class="mainfooter reveal" role="contentinfo">
+  <div class="footer-middle">
+    <div class="container">
+      <div class="row">
 
-    <!-- Quick Links -->
-    <div class="footer-links">
-      <h4>Quick Links</h4>
-      <ul>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#blog">Blog</a></li>
-        <li><a href="#contactModal">Contact</a></li>
-        <li><a href="privacy.html">Privacy</a></li>
-        <li><a href="terms.html">Terms</a></li>
-      </ul>
-    </div>
+        <!-- Column 1 -->
+        <div class="col-md-3 col-sm-6 footer-pad">
+          <h4>Secuvia</h4>
+          <ul class="list-unstyled">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#contactModal">Contact</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms & Conditions</a></li>
+          </ul>
+        </div>
 
-    <!-- Social + Newsletter -->
-    <div class="footer-social">
-      <h4>Follow Us</h4>
-      <div class="socials">
-        <a href="https://linkedin.com/in/YOURNAME" target="_blank"><img src="images/icons8-linkedin-48.png" alt="LinkedIn"></a>
-        <a href="https://github.com/secuvia" target="_blank"><img src="images/icons8-github-50.png" alt="GitHub"></a>
-        <a href="https://medium.com/@Purushothamr" target="_blank"><img src="images/medium-icon239.logowik.com-removebg-preview.png" alt="Medium"></a>
-        <a href="https://www.instagram.com/secuvia.in/" target="_blank"><img src="https://img.icons8.com/?size=100&id=BrU2BBoRXiWq&format=png&color=000000" alt="Instagram"></a>
-        <a href="https://twitter.com/YOURUSERNAME" target="_blank"><img src="images/icons8-x-30.png" alt="Twitter"></a>
+        <!-- Column 2 -->
+        <div class="col-md-3 col-sm-6 footer-pad">
+          <h4>Security Services</h4>
+          <ul class="list-unstyled">
+            <li><a href="#services">Startup Security Check</a></li>
+            <li><a href="#services">Web App Security Audit</a></li>
+            <li><a href="#services">Mobile App Audit</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="col-md-3 col-sm-6 footer-pad">
+          <h4>Resources</h4>
+          <ul class="list-unstyled">
+            <li><a href="https://medium.com/@Purushothamr" target="_blank">Medium</a></li>
+            <li><a href="https://github.com/secuvia" target="_blank">GitHub</a></li>
+            <li><a href="#">Responsible Disclosure</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4 -->
+        <div class="col-md-3 footer-pad">
+          <h4>Follow Us</h4>
+          <ul class="social-network social-circle">
+            <li>
+              <a href="https://www.linkedin.com/company/secuvia"
+                 class="icoLinkedin" target="_blank">
+                <i class="fa fa-linkedin"></i>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/secuvia.in/"
+                 class="icoInstagram" target="_blank">
+                <i class="fa fa-instagram"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+
       </div>
-      <div class="newsletter">
-        <p>Subscribe for updates:</p>
-        <form action="https://formspree.io/f/meeeepoj" method="POST">
-          <input type="email" name="email" placeholder="Your email" required>
-          <button type="submit">Subscribe</button>
-        </form>
-      </div>
-    </div>
-  </div>
 
-  <div class="footer-bottom">
-    <p>© 2026 Secuvia. All rights reserved.</p>
+      <!-- TRUST BADGES -->
+      <div class="row">
+        <div class="col-md-12 trust-badges">
+          <img src="images/iso27001.png" alt="ISO 27001">
+          <img src="images/owasp.png" alt="OWASP">
+          <img src="images/ssl-secured.png" alt="SSL Secured">
+          <img src="images/bug-bounty.png" alt="Bug Bounty Friendly">
+        </div>
+      </div>
+
+      <!-- COPYRIGHT -->
+      <div class="row">
+        <div class="col-md-12 copy">
+          <p class="text-center">© 2026 Secuvia. All rights reserved.</p>
+        </div>
+      </div>
+
+    </div>
   </div>
 </footer>
+
+<!-- SCROLL REVEAL SCRIPT -->
+<script>
+  function revealOnScroll() {
+    document.querySelectorAll(".reveal").forEach(el => {
+      const windowHeight = window.innerHeight;
+      const elementTop = el.getBoundingClientRect().top;
+      if (elementTop < windowHeight - 120) {
+        el.classList.add("active");
+      }
+    });
+  }
+  window.addEventListener("scroll", revealOnScroll);
+  revealOnScroll();
+</script>
+
 
 </body>
 </html>
