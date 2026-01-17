@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Startup Security Check | Secuvia</title>
+<meta name="description" content="Affordable cybersecurity protection for early-stage startups.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#020617;
+  --border:rgba(255,255,255,.14);
+  --text:#E5E7EB;
+  --muted:#94A3B8;
+  --accent:#38BDF8;
+  --radius:16px;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Inter,sans-serif;
+  background:radial-gradient(circle at top,#020617,#000);
+  color:var(--text);
+}
+
+/* ===== HEADER ===== */
+header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 40px;
+  background:rgba(2,6,23,.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  color:var(--text);
+}
+
+.logo img{height:44px}
+
+.logo span{
+  font-size:20px;
+  font-weight:600;
+}
+
+nav a{
+  margin-left:28px;
+  color:var(--muted);
+  text-decoration:none;
+  font-weight:500;
+}
+
+nav a:hover{color:var(--accent)}
+
+/* ===== CONTENT ===== */
+section{
+  max-width:900px;
+  margin:auto;
+  padding:100px 24px;
+}
+
+h1{font-size:44px;margin-bottom:20px}
+h2{margin-top:50px}
+p{color:var(--muted);line-height:1.6}
+
+img{
+  width:100%;
+  border-radius:18px;
+  margin:40px 0;
+  border:1px solid var(--border);
+}
+
+.cta{
+  display:inline-block;
+  margin-top:30px;
+  padding:14px 28px;
+  background:linear-gradient(135deg,#38BDF8,#0EA5E9);
+  color:#020617;
+  text-decoration:none;
+  font-weight:600;
+  border-radius:12px;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  padding:80px 40px 40px;
+  border-top:1px solid var(--border);
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:40px;
+}
+
+footer h4{margin-bottom:14px}
+
+footer a{
+  display:block;
+  margin-bottom:10px;
+  color:var(--muted);
+  text-decoration:none;
+}
+
+footer a:hover{color:var(--accent)}
+
+.footer-bottom{
+  margin-top:40px;
+  text-align:center;
+  font-size:14px;
+  color:var(--muted);
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <a href="/index.html" class="logo">
+    <img src="/images/secuvia-logo.png" alt="Secuvia Logo">
+    <span>Secuvia</span>
+  </a>
+
+  <nav>
+    <a href="/index.html#products">Products</a>
+    <a href="/index.html#how">How It Works</a>
+    <a href="/index.html#pricing">Pricing</a>
+    <a href="/about.html">About</a>
+    <a href="/login.html">Login</a>
+  </nav>
+</header>
+
+<!-- ===== MAIN CONTENT ===== -->
+<section>
+  <h1>Startup Security Check</h1>
+  <p>
+    Designed for early-stage companies, this security check provides
+    essential protection without enterprise complexity.
+  </p>
+
+  <img src="/images/startup-security.png" alt="Startup Security Check">
+
+  <h2>Ideal For</h2>
+  <p>
+    • Seed and Series A startups<br>
+    • SaaS and digital products<br>
+    • Teams without in-house security
+  </p>
+
+  <a href="/index.html#contact" class="cta">Start Security Check</a>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>Secuvia</h4>
+      <p style="color:var(--muted)">
+        Cybersecurity made simple for small businesses.
+      </p>
+    </div>
+
+    <div>
+      <h4>Company</h4>
+      <a href="/about.html">About</a>
+      <a href="/blog.html">Blog</a>
+      <a href="/login.html">Login</a>
+    </div>
+
+    <div>
+      <h4>Resources</h4>
+      <a href="#">Small Business Cybersecurity</a>
+      <a href="#">Threat Monitoring</a>
+      <a href="#">Cyber Compliance</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Secuvia.in — All rights reserved.
+  </div>
+</footer>
+
+</body>
+</html>
