@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><title>Forgot Password</title></head>
+<body style="background:#020617;color:white;font-family:Inter;display:grid;place-items:center;height:100vh">
+<div>
+<h2>Forgot Password</h2>
+<input id="email" placeholder="Email">
+<button onclick="send()">Send Reset Link</button>
+<p id="msg"></p>
+</div>
+
+<script>
+async function send(){
+  const res=await fetch("api/forgot.php",{
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body:JSON.stringify({email:email.value})
+  });
+  msg.textContent="If email exists, reset link sent";
+}
+</script>
+</body>
+</html>
