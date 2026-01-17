@@ -147,3 +147,88 @@ body {
 .modal-content button {
   width: 100%;
 }
+
+/* ==============================
+   SECUVIA FOOTER
+============================== */
+
+.mainfooter {
+  background: linear-gradient(135deg, #020617, #0f172a);
+  color: #e5e7eb;
+  margin-top: 100px;
+}
+
+.footer-middle {
+  padding: 50px 0;
+}
+
+.footer-pad h4 {
+  color: #38bdf8;
+  margin-bottom: 15px;
+}
+
+.footer-pad ul {
+  padding: 0;
+}
+
+.footer-pad ul li {
+  margin-bottom: 8px;
+}
+
+.mainfooter a {
+  color: #cbd5f5;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.mainfooter a:hover {
+  color: #38bdf8;
+  text-decoration: none;
+}
+
+.copy {
+  font-size: 13px;
+  padding: 15px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* SOCIAL ICONS */
+ul.social-network {
+  list-style: none;
+  padding: 0;
+}
+
+ul.social-network li {
+  display: inline-block;
+  margin-right: 10px;
+}
+
+.social-circle li a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #1e293b;
+  display: inline-block;
+  text-align: center;
+  line-height: 42px;
+  transition: 0.3s;
+}
+
+.social-circle li i {
+  color: #38bdf8;
+  font-size: 18px;
+}
+
+.social-circle li a:hover {
+  background: #38bdf8;
+}
+
+.social-circle li a:hover i {
+  color: #020617;
+}
+
+/* TRUST BADGES */
+.trust-badges {
+  text-align: center;
+  marg
+
