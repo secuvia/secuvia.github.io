@@ -17,17 +17,26 @@
   --accent:#38BDF8;
   --gradient:linear-gradient(135deg,#38BDF8,#0EA5E9);
   --radius:20px;
+  --glow:0 0 40px rgba(56,189,248,.35);
 }
 
 *{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
 body{
   margin:0;
   font-family:Inter,sans-serif;
   background:radial-gradient(circle at top,#020617,#000);
   color:var(--text);
   line-height:1.6;
+  opacity:0;
+  transition:opacity .8s ease;
 }
 
+body.loaded{opacity:1}
+
+/* ===== HEADER ===== */
 header{
   display:flex;
   justify-content:space-between;
@@ -41,10 +50,7 @@ header{
   gap:14px;
 }
 
-.logo img{
-  width:54px;
-  height:auto;
-}
+.logo img{width:54px}
 
 .logo span{
   font-size:26px;
@@ -57,11 +63,25 @@ nav a{
   text-decoration:none;
   opacity:.85;
 }
+
 nav a:hover{opacity:1}
 
+/* ===== SECTIONS ===== */
 section{
   max-width:1200px;
   padding:120px 100px;
+  margin:auto;
+}
+
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  transition:.8s ease;
+}
+
+.reveal.visible{
+  opacity:1;
+  transform:none;
 }
 
 h1{font-size:56px}
@@ -73,15 +93,22 @@ p{color:var(--muted)}
 .cta{
   display:inline-block;
   margin-top:32px;
-  padding:16px 34px;
+  padding:16px 36px;
   border-radius:14px;
   background:var(--gradient);
   color:#020617;
   font-weight:600;
   text-decoration:none;
+  box-shadow:var(--glow);
+  transition:.3s ease;
 }
 
-/* PRODUCT PROMO GRID */
+.cta:hover{
+  transform:translateY(-3px);
+  box-shadow:0 0 60px rgba(56,189,248,.55);
+}
+
+/* ===== PRODUCT GRID ===== */
 .promo-grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
@@ -94,36 +121,60 @@ p{color:var(--muted)}
   border:1px solid var(--border);
   border-radius:24px;
   overflow:hidden;
-  transition:.3s ease;
+  transition:.35s ease;
 }
 
 .promo:hover{
-  transform:translateY(-6px);
-  box-shadow:0 30px 70px rgba(0,0,0,.45);
+  transform:translateY(-10px);
+  box-shadow:0 40px 90px rgba(0,0,0,.45);
 }
 
 .promo img{
   width:100%;
   height:240px;
   object-fit:cover;
-  display:block;
+  transition:.5s ease;
 }
+
+.promo:hover img{transform:scale(1.05)}
 
 .promo-content{
   padding:32px;
 }
 
 .promo-content p{
-  margin:14px 0 22px;
+  margin:14px 0 24px;
 }
 
-.promo-content a{
+.actions{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+.link{
   color:var(--accent);
   font-weight:600;
   text-decoration:none;
 }
 
-/* FOOTER */
+.buy{
+  padding:10px 22px;
+  border-radius:10px;
+  background:rgba(56,189,248,.15);
+  border:1px solid rgba(56,189,248,.4);
+  color:var(--accent);
+  font-weight:600;
+  text-decoration:none;
+  transition:.3s ease;
+}
+
+.buy:hover{
+  background:var(--accent);
+  color:#020617;
+}
+
+/* ===== FOOTER ===== */
 footer{
   border-top:1px solid var(--border);
   padding:80px 100px 40px;
@@ -169,7 +220,7 @@ footer a:hover{color:var(--accent)}
   </nav>
 </header>
 
-<section>
+<section class="reveal">
   <h1>Cybersecurity made simple for small businesses</h1>
   <p>
     Clear protection, continuous monitoring, and practical security guidance
@@ -178,37 +229,45 @@ footer a:hover{color:var(--accent)}
   <a href="#" class="cta">Get a Free Security Overview</a>
 </section>
 
-<!-- 🔐 PRODUCT PROMOTION WITH IMAGES -->
-<section>
+<section class="reveal">
   <h2>Security Solutions</h2>
   <p>Focused protection for your most critical digital assets.</p>
 
   <div class="promo-grid">
 
-    <div class="promo">
+    <div class="promo reveal">
       <img src="images/web-audit.png" alt="Web App Security Audit">
       <div class="promo-content">
         <h3>Web App Security Audit</h3>
-        <p>Comprehensive testing to identify vulnerabilities across your web applications and APIs.</p>
-        <a href="web-app-security-audit.html">Request Audit →</a>
+        <p>Identify vulnerabilities across your web applications and APIs.</p>
+        <div class="actions">
+          <a class="link" href="web-app-security-audit.html">Learn more →</a>
+          <a class="buy" href="#">Buy Now</a>
+        </div>
       </div>
     </div>
 
-    <div class="promo">
+    <div class="promo reveal">
       <img src="images/mobile-audit.png" alt="Mobile App Security Audit">
       <div class="promo-content">
         <h3>Mobile App Security Audit</h3>
-        <p>Ensure Android and iOS applications are secure before public release.</p>
-        <a href="mobile-app-security-audit.html">Secure My App →</a>
+        <p>Secure Android and iOS apps before public release.</p>
+        <div class="actions">
+          <a class="link" href="mobile-app-security-audit.html">Learn more →</a>
+          <a class="buy" href="#">Buy Now</a>
+        </div>
       </div>
     </div>
 
-    <div class="promo">
+    <div class="promo reveal">
       <img src="images/startup-security.png" alt="Startup Security Check">
       <div class="promo-content">
         <h3>Startup Security Check</h3>
-        <p>Essential cybersecurity protection designed for early-stage companies.</p>
-        <a href="startup-security-check.html">Start Protection →</a>
+        <p>Essential protection for early-stage companies.</p>
+        <div class="actions">
+          <a class="link" href="startup-security-check.html">Learn more →</a>
+          <a class="buy" href="#">Buy Now</a>
+        </div>
       </div>
     </div>
 
@@ -235,6 +294,18 @@ footer a:hover{color:var(--accent)}
     © 2026 Secuvia.in — All rights reserved.
   </div>
 </footer>
+
+<script>
+document.body.classList.add("loaded");
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting)e.target.classList.add("visible");
+  });
+},{threshold:.2});
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+</script>
 
 </body>
 </html>
