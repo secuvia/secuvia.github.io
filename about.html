@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<title>Secuvia</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+<script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/three@0.158.0/build/three.min.js"></script>
+
+<style>
+:root{
+  --bg:#f8fafc;
+  --card:rgba(255,255,255,.75);
+  --text:#0f172a;
+  --muted:#64748b;
+  --border:rgba(255,255,255,.35);
+  --accent:#2563eb;
+}
+[data-theme="dark"]{
+  --bg:#020617;
+  --card:rgba(2,6,23,.55);
+  --text:#e5e7eb;
+  --muted:#94a3b8;
+  --border:rgba(255,255,255,.15);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* ===== GLASS ===== */
+.card,.contact-box,.about-card{
+  backdrop-filter:blur(18px) saturate(140%);
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:22px;
+}
+
+/* ===== WEBGL ===== */
+#bg{position:fixed;inset:0;z-index:-2}
+
+/* ===== CURSOR GLOW ===== */
+.cursor-glow{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(600px circle at var(--x) var(--y),
+    rgba(37,99,235,.18),
+    transparent 40%);
+  z-index:1;
+}
+
+/* ===== HEADER ===== */
+header{
+  padding:20px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+}
+nav{display:flex;gap:24px}
+.nav-link{
+  color:var(--text);
+  font-weight:600;
+  text-decoration:none;
+  position:relative;
+}
+.nav-link::after{
+  content:"";
+  position:absolute;
+  bottom:-6px;left:0;
+  width:0;height:2px;
+  background:var(--accent);
+  transition:.3s;
+}
+.nav-link.active::after,
+.nav-link:hover::after{width:100%}
+
+/* ===== COMMON ===== */
+#app{min-height:calc(100vh - 80px)}
+.container{max-width:1200px;margin:auto;padding:90px 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px}
+.tag{
+  font-size:12px;
+  padding:4px 10px;
+  border-radius:999px;
+  background:rgba(37,99,235,.2);
+  color:var(--accent);
+}
+p{color:var(--muted);line-height:1.6}
+
+/* ===== ABOUT ===== */
+.about-hero{
+  max-width:720px;
+}
+.about-hero h1{font-size:44px;line-height:1.1}
+.about-grid{
+  margin-top:80px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:32px;
+}
+.about-card{
+  padding:34px;
+}
+.about-card h3{margin-top:14px}
+.about-number{
+  font-size:28px;
+  font-weight:700;
+  color:var(--accent);
+}
+
+/* ===== CONTACT ===== */
+.contact-grid{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:40px;
+}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr}}
+.field{position:relative}
+.field input,.field textarea{
+  width:100%;
+  padding:16px;
+  border-radius:14px;
+  border:1px solid var(--border);
+  background:transparent;
+  color:var(--text);
+}
+.field label{
+  position:absolute;
+  left:16px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--muted);
+  pointer-events:none;
+  transition:.25s;
+  background:var(--card);
+  padding:0 6px;
+}
+.field input:focus+label,
+.field textarea:focus+label,
+.field input:not(:placeholder-shown)+label,
+.field textarea:not(:placeholder-shown)+label{
+  top:-8px;
+  font-size:12px;
+  color:var(--accent);
+}
+.submit-btn{
+  background:var(--accent);
+  color:#fff;
+  border:none;
+  padding:14px;
+  border-radius:14px;
+  font-weight:600;
+  cursor:pointer;
+}
+.submit-btn:hover{transform:translateY(-2px)}
+.submit-btn:active{transform:scale(.97)}
+</style>
+</head>
+
+<body>
+<canvas id="bg"></canvas>
+<div class="cursor-glow"></div>
+
+<header>
+  <strong>Secuvia</strong>
+  <nav>
+    <a href="#home" class="nav-link active">Home</a>
+    <a href="#blog" class="nav-link">Blog</a>
+    <a href="#about" class="nav-link">About</a>
+    <a href="#contact" class="nav-link">Contact</a>
+  </nav>
+</header>
+
+<main id="app"></main>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+/* ===== CURSOR ===== */
+window.addEventListener("mousemove",e=>{
+  document.documentElement.style.setProperty("--x",e.clientX+"px");
+  document.documentElement.style.setProperty("--y",e.clientY+"px");
+});
+
+/* ===== WEBGL GLASS ===== */
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,0.1,1000);
+camera.position.z=4;
+const renderer=new THREE.WebGLRenderer({canvas:bg,alpha:true,antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+
+const geometry=new THREE.PlaneGeometry(8,8,128,128);
+const material=new THREE.ShaderMaterial({
+  transparent:true,
+  uniforms:{uTime:{value:0}},
+  vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`
+    uniform float uTime;
+    varying vec2 vUv;
+    float noise(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+    void main(){
+      float n=noise(vUv*12.+uTime*.4);
+      vec3 c=mix(vec3(.15,.35,.85),vec3(.6,.8,1.),n);
+      gl_FragColor=vec4(c,.12);
+    }`
+});
+scene.add(new THREE.Mesh(geometry,material));
+function animate(){
+  material.uniforms.uTime.value+=.01;
+  renderer.render(scene,camera);
+  requestAnimationFrame(animate);
+}
+animate();
+
+/* ===== DATA ===== */
+const POSTS=[
+  {title:"API Security Pitfalls",category:"API",excerpt:"Common API vulnerabilities."},
+  {title:"Bug Bounty Lessons",category:"Bug Bounty",excerpt:"Real-world findings."}
+];
+const app=document.getElementById("app");
+
+/* ===== PAGES ===== */
+function home(){
+  app.innerHTML=`
+  <div class="container">
+    <h1>Security you can trust</h1>
+    <p>Premium audits & research by Secuvia.</p>
+  </div>`;
+}
+
+function blog(){
+  app.innerHTML=`
+  <div class="container">
+    <h1>Insights</h1>
+    <div class="grid">
+      ${POSTS.map(p=>`
+      <div class="card">
+        <span class="tag">${p.category}</span>
+        <h3>${p.title}</h3>
+        <p>${p.excerpt}</p>
+      </div>`).join("")}
+    </div>
+  </div>`;
+  gsap.from(".card",{y:40,opacity:0,stagger:.2,scrollTrigger:{trigger:".grid"}});
+}
+
+function about(){
+  app.innerHTML=`
+  <div class="container">
+    <div class="about-hero">
+      <span class="tag">Our Philosophy</span>
+      <h1>Security is not a feature.<br>It’s a mindset.</h1>
+      <p>
+        Secuvia was built on one principle: real security comes from understanding
+        systems deeply — not from checklists or compliance theater.
+      </p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-number">01</div>
+        <h3>Adversarial Thinking</h3>
+        <p>We approach every system as an attacker would — creatively, patiently,
+        and without assumptions.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-number">02</div>
+        <h3>Signal over Noise</h3>
+        <p>No automated fluff. Every finding is verified, reproducible,
+        and tied to real-world impact.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-number">03</div>
+        <h3>Global Perspective</h3>
+        <p>We operate across industries and regions, adapting security
+        strategies to real threat models.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-number">04</div>
+        <h3>Responsible Disclosure</h3>
+        <p>We believe trust is built through transparency,
+        ethics, and long-term partnerships.</p>
+      </div>
+    </div>
+  </div>`;
+  gsap.from(".about-hero",{y:40,opacity:0,duration:.8});
+  gsap.from(".about-card",{y:40,opacity:0,stagger:.15,scrollTrigger:{trigger:".about-grid"}});
+}
+
+function contact(){
+  app.innerHTML=`
+  <div class="container">
+    <h1>Contact</h1>
+    <div class="contact-grid">
+      <div class="contact-box">
+        <p>Email: contact@secuvia.com</p>
+      </div>
+      <div class="contact-box">
+        <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <div class="field"><input placeholder=" " required><label>Name</label></div>
+          <div class="field"><input type="email" placeholder=" " required><label>Email</label></div>
+          <div class="field"><textarea placeholder=" " required></textarea><label>Message</label></div>
+          <button class="submit-btn">Send message</button>
+        </form>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ===== ROUTER ===== */
+function router(){
+  const p=location.hash.replace("#","")||"home";
+  document.querySelectorAll(".nav-link").forEach(a=>a.classList.remove("active"));
+  document.querySelector(`[href="#${p}"]`)?.classList.add("active");
+  if(p==="home")home();
+  if(p==="blog")blog();
+  if(p==="about")about();
+  if(p==="contact")contact();
+}
+window.addEventListener("hashchange",router);
+router();
+</script>
+
+</body>
+</html>
