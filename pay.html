@@ -1,0 +1,16 @@
+<button onclick="pay()">Pay Securely</button>
+
+<script>
+async function pay(){
+  const res = await fetch("api/create-payment.php",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      service:"Web App Audit",
+      price:50000
+    })
+  });
+  const data = await res.json();
+  location.href = data.url;
+}
+</script>
