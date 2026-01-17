@@ -5,7 +5,11 @@
 <title>Secuvia</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
+<!-- FONT -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- GSAP -->
+<script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
 
 <style>
 /* ================= THEME ================= */
@@ -48,14 +52,19 @@ nav{display:flex;gap:24px;align-items:center}
   color:var(--text);
   font-weight:600;
   position:relative;
+  padding-bottom:6px;
 }
-.nav-link.active::after{
+.nav-link::after{
   content:"";
   position:absolute;
-  left:0;bottom:-6px;
-  width:100%;height:2px;
+  left:0;bottom:0;
+  width:0;height:2px;
   background:var(--accent);
+  transition:.3s ease;
 }
+.nav-link:hover::after,
+.nav-link.active::after{width:100%}
+
 .theme-btn{
   border:none;
   background:var(--accent);
@@ -65,16 +74,8 @@ nav{display:flex;gap:24px;align-items:center}
   cursor:pointer;
 }
 
-/* ================= PAGE TRANSITION ================= */
-#app{
-  min-height:calc(100vh - 80px);
-  opacity:1;
-  transition:.4s ease;
-}
-.fade-out{
-  opacity:0;
-  transform:translateY(10px);
-}
+/* ================= APP ================= */
+#app{min-height:calc(100vh - 80px)}
 
 /* ================= COMMON ================= */
 .container{
@@ -92,11 +93,6 @@ nav{display:flex;gap:24px;align-items:center}
   border:1px solid var(--border);
   border-radius:18px;
   padding:26px;
-  transition:.35s ease;
-}
-.card:hover{
-  transform:translateY(-8px);
-  box-shadow:0 30px 60px rgba(0,0,0,.15);
 }
 .tag{
   font-size:12px;
@@ -107,11 +103,6 @@ nav{display:flex;gap:24px;align-items:center}
 }
 .card h3{margin:14px 0}
 .card p{color:var(--muted)}
-.card a{
-  color:var(--accent);
-  font-weight:600;
-  text-decoration:none;
-}
 
 /* ================= COMMAND PALETTE ================= */
 .palette{
@@ -136,32 +127,25 @@ nav{display:flex;gap:24px;align-items:center}
   border:1px solid var(--border);
   font-size:16px;
 }
-.palette ul{
-  list-style:none;
-  padding:0;margin:12px 0 0;
-}
+.palette ul{list-style:none;padding:0;margin:12px 0 0}
 .palette li{
   padding:12px;
   border-radius:10px;
   cursor:pointer;
 }
-.palette li:hover{
-  background:rgba(37,99,235,.1);
-}
+.palette li:hover{background:rgba(37,99,235,.1)}
 
 /* ================= MAGNETIC ================= */
-.magnetic{
-  transition:transform .2s ease;
-}
+.magnetic{transition:transform .2s ease}
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">Secuvia</div>
+  <div class="logo magnetic">Secuvia</div>
   <nav>
-    <a href="index.html" class="nav-link active magnetic">Home</a>
+    <a href="#home" class="nav-link magnetic active">Home</a>
     <a href="#blog" class="nav-link magnetic">Blog</a>
     <button class="theme-btn magnetic" onclick="toggleTheme()">🌓</button>
   </nav>
@@ -174,8 +158,8 @@ nav{display:flex;gap:24px;align-items:center}
   <div class="palette-box">
     <input placeholder="Type a command…" id="cmd">
     <ul>
-      <li onclick="index.html">Go to Home</li>
-      <li onclick="go('blog')">Go to Blog</li>
+      <li onclick="location.hash='#home'">Go to Home</li>
+      <li onclick="location.hash='#blog'">Go to Blog</li>
       <li onclick="toggleTheme()">Toggle Dark Mode</li>
     </ul>
   </div>
@@ -183,11 +167,11 @@ nav{display:flex;gap:24px;align-items:center}
 
 <script>
 /* ================= THEME ================= */
-document.documentElement.dataset.theme=localStorage.theme||"light";
+document.documentElement.dataset.theme = localStorage.theme || "light";
 function toggleTheme(){
-  const t=document.documentElement.dataset.theme==="dark"?"light":"dark";
-  document.documentElement.dataset.theme=t;
-  localStorage.theme=t;
+  const t = document.documentElement.dataset.theme==="dark"?"light":"dark";
+  document.documentElement.dataset.theme = t;
+  localStorage.theme = t;
 }
 
 /* ================= MAGNETIC ================= */
@@ -201,19 +185,23 @@ document.querySelectorAll(".magnetic").forEach(el=>{
 
 /* ================= DATA ================= */
 const POSTS=[
-  {id:1,title:"API Security Pitfalls",category:"API",excerpt:"Common API vulnerabilities found during audits."},
-  {id:2,title:"Bug Bounty Lessons",category:"Bug Bounty",excerpt:"Real findings from global programs."}
+  {title:"API Security Pitfalls",category:"API",excerpt:"Common API vulnerabilities found during audits."},
+  {title:"Bug Bounty Lessons",category:"Bug Bounty",excerpt:"Real findings from global programs."}
 ];
 
-/* ================= RENDER ================= */
 const app=document.getElementById("app");
+
+/* ================= RENDER ================= */
 function home(){
   app.innerHTML=`
   <div class="container">
-    <h1>Security you can trust</h1>
-    <p class="lead">Premium audits & research by Secuvia.</p>
+    <h1 class="hero-title">Security you can trust</h1>
+    <p class="hero-sub">Premium audits & research by Secuvia.</p>
   </div>`;
+  gsap.from(".hero-title",{y:40,opacity:0,duration:.8,ease:"power3.out"});
+  gsap.from(".hero-sub",{y:30,opacity:0,duration:.8,delay:.2});
 }
+
 function blog(){
   app.innerHTML=`
   <div class="container">
@@ -227,45 +215,44 @@ function blog(){
       </div>`).join("")}
     </div>
   </div>`;
+  gsap.from(".card",{
+    y:40,
+    opacity:0,
+    duration:.6,
+    stagger:.15,
+    ease:"power3.out"
+  });
 }
 
-/* ================= SPA NAV ================= */
-function go(page){
-  app.classList.add("fade-out");
-  setTimeout(()=>{
-    page==="home"?home():blog();
-    app.classList.remove("fade-out");
-    setActive(page);
-  },300);
-  closePalette();
-}
+/* ================= ROUTER ================= */
 function setActive(page){
   document.querySelectorAll(".nav-link").forEach(a=>a.classList.remove("active"));
   document.querySelector(`[href="#${page}"]`)?.classList.add("active");
 }
-document.querySelectorAll(".nav-link").forEach(a=>{
-  a.onclick=e=>{
-    e.preventDefault();
-    go(a.getAttribute("href").substring(1));
-  };
-});
+
+function router(){
+  const page=location.hash.replace("#","")||"home";
+  gsap.to(app,{opacity:0,y:10,duration:.3,onComplete:()=>{
+    page==="home"?home():blog();
+    setActive(page);
+    gsap.fromTo(app,{opacity:0,y:10},{opacity:1,y:0,duration:.4});
+  }});
+}
+
+window.addEventListener("hashchange",router);
+router();
 
 /* ================= COMMAND PALETTE ================= */
 const palette=document.getElementById("palette");
 document.addEventListener("keydown",e=>{
-  if((e.metaKey||e.ctrlKey)&&e.key==="k"){
+  if((e.ctrlKey||e.metaKey)&&e.key==="k"){
     e.preventDefault();
     palette.style.display="grid";
-    document.getElementById("cmd").focus();
+    gsap.from(".palette-box",{scale:.9,opacity:0,duration:.3});
+    cmd.focus();
   }
-  if(e.key==="Escape") closePalette();
+  if(e.key==="Escape") palette.style.display="none";
 });
-function closePalette(){
-  palette.style.display="none";
-}
-
-/* ================= INIT ================= */
-location.hash.includes("blog")?blog():home();
 </script>
 
 </body>
