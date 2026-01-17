@@ -10,20 +10,20 @@
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=YOUR_GA_TRACKING_ID"></script>
   <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'YOUR_GA_TRACKING_ID');
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'YOUR_GA_TRACKING_ID');
   </script>
 
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- Header -->
+<!-- Header with Logo -->
 <header>
-  <div class="container">
-    <h1>Secuvia</h1>
+  <div class="container header-container">
+    <img src="images/secuvia-logo.png" alt="Secuvia Logo" class="logo">
     <nav>
       <a href="index.html">Home</a>
       <a href="#services">Services</a>
@@ -35,7 +35,7 @@
 
 <!-- Hero Section -->
 <section class="hero">
-  <img src="images/hero-security.svg" alt="Cybersecurity Protection">
+  <img src="images/hero-security.svg" alt="Cybersecurity Protection" class="hero-img">
   <h2>Prevent Hacks Before They Happen</h2>
   <p>Secuvia helps startups find and fix security bugs before attackers do.</p>
   <a class="button" href="#contactModal">Get Free Security Review</a>
@@ -43,20 +43,25 @@
 
 <!-- Services Section -->
 <section class="container" id="services">
-  <div class="card">
+  <div class="card-square">
+    <img src="images/startup-security.png" alt="Startup Security" class="service-icon">
     <h3>Startup Security Check</h3>
     <p>Basic security testing for early-stage startups.</p>
-    <strong>₹25,000</strong>
+    <strong>₹25,000 / $300</strong>
   </div>
-  <div class="card">
+
+  <div class="card-square">
+    <img src="images/web-audit.png" alt="Web App Audit" class="service-icon">
     <h3>Web App Security Audit</h3>
     <p>Comprehensive website & API security testing.</p>
-    <strong>₹50,000</strong>
+    <strong>₹50,000 / $600</strong>
   </div>
-  <div class="card">
+
+  <div class="card-square">
+    <img src="images/mobile-audit.png" alt="Mobile App Audit" class="service-icon">
     <h3>Mobile App Security Audit</h3>
     <p>Android/iOS security review before production.</p>
-    <strong>₹80,000</strong>
+    <strong>₹80,000 / $950</strong>
   </div>
 </section>
 
@@ -69,7 +74,7 @@
 
 <!-- WhatsApp Floating Button -->
 <a href="https://wa.me/916361897434?text=Hi%20Secuvia,%20I%20need%20a%20security%20review" class="whatsapp-float" target="_blank">
-  <img src="images/whatsapp.png" alt="Chat on WhatsApp">
+  <img src="https://img.icons8.com/3d-fluency/94/whatsapp.png" alt="Chat on WhatsApp">
 </a>
 
 <!-- Contact Modal -->
@@ -97,11 +102,21 @@
 <footer>
   <p>© 2026 Secuvia</p>
   <div class="socials">
-    <a href="https://linkedin.com/in/YOURNAME" target="_blank"><img src="images/linkedin.png" alt="LinkedIn"></a>
-    <a href="https://github.com/YOURUSERNAME" target="_blank"><img src="images/github.png" alt="GitHub"></a>
-    <a href="https://medium.com/@Purushothamr" target="_blank"><img src="images/medium.png" alt="Medium"></a>
-    <a href="https://www.instagram.com/secuvia.in/" target="_blank"><img src="images/instagram.png" alt="Instagram"></a>
-    <a href="https://twitter.com/YOURUSERNAME" target="_blank"><img src="images/twitter.png" alt="Twitter"></a>
+    <a href="https://linkedin.com/in/YOURNAME" target="_blank">
+      <img src="https://img.icons8.com/?size=100&id=BrU2BBoRXiWq&format=png&color=000000" alt="LinkedIn">
+    </a>
+    <a href="https://github.com/YOURUSERNAME" target="_blank">
+      <img src="https://img.icons8.com/?size=100&id=BrU2BBoRXiWq&format=png&color=000000" alt="GitHub">
+    </a>
+    <a href="https://medium.com/@Purushothamr" target="_blank">
+      <img src="https://icons8.com/icon/qmcR3fK1aDWe/blog" alt="Medium">
+    </a>
+    <a href="https://www.instagram.com/secuvia.in/" target="_blank">
+      <img src="https://img.icons8.com/?size=100&id=BrU2BBoRXiWq&format=png&color=000000" alt="Instagram">
+    </a>
+    <a href="https://twitter.com/YOURUSERNAME" target="_blank">
+      <img src="https://img.icons8.com/?size=100&id=BrU2BBoRXiWq&format=png&color=000000" alt="Twitter">
+    </a>
   </div>
   <p><a href="privacy.html">Privacy</a> | <a href="terms.html">Terms</a></p>
 </footer>
