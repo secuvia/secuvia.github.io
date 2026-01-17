@@ -16,12 +16,8 @@
 <script src="https://unpkg.com/lottie-web@5.12.2/build/player/lottie.min.js"></script>
 
 <style>
-/* =======================
-   STRIPE-LEVEL THEME
-======================= */
 :root {
   --bg: #020617;
-  --bg-soft: #020617ee;
   --card: rgba(255,255,255,0.08);
   --border: rgba(255,255,255,0.12);
   --text: #e5e7eb;
@@ -38,20 +34,9 @@ body {
   font-family: 'Inter', sans-serif;
   background: radial-gradient(circle at top, #020617, #000);
   color: var(--text);
-  overflow-x: hidden;
 }
 
-/* =======================
-   PAGE TRANSITION
-======================= */
-.page {
-  opacity: 0;
-  transform: translateY(20px);
-}
-
-/* =======================
-   HEADER
-======================= */
+/* ================= HEADER ================= */
 header {
   position: fixed;
   top: 0;
@@ -66,14 +51,13 @@ header {
   z-index: 999;
 }
 
-.logo {
-  font-weight: 700;
-  font-size: 22px;
-  letter-spacing: 0.5px;
+.logo img {
+  height: 34px;
 }
 
 nav {
   display: flex;
+  align-items: center;
   gap: 30px;
 }
 
@@ -81,16 +65,23 @@ nav a {
   color: var(--muted);
   text-decoration: none;
   font-weight: 500;
-  transition: 0.3s;
 }
 
 nav a:hover {
   color: var(--accent);
 }
 
-/* =======================
-   HERO
-======================= */
+.login-btn {
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+  color: #020617;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--glow);
+}
+
+/* ================= HERO ================= */
 .hero {
   min-height: 100vh;
   padding: 160px 80px 80px;
@@ -102,7 +93,6 @@ nav a:hover {
 
 .hero h1 {
   font-size: 56px;
-  line-height: 1.1;
 }
 
 .hero p {
@@ -112,7 +102,6 @@ nav a:hover {
 }
 
 .cta {
-  display: inline-block;
   padding: 16px 30px;
   border-radius: 12px;
   background: linear-gradient(135deg, #38bdf8, #0ea5e9);
@@ -122,18 +111,12 @@ nav a:hover {
   box-shadow: var(--glow);
 }
 
-/* =======================
-   LOTTIE CONTAINER
-======================= */
 #lottie-security {
-  width: 100%;
   max-width: 460px;
   margin: auto;
 }
 
-/* =======================
-   SERVICES
-======================= */
+/* ================= SERVICES ================= */
 .services {
   padding: 120px 80px;
   display: grid;
@@ -146,31 +129,71 @@ nav a:hover {
   border: 1px solid var(--border);
   backdrop-filter: blur(20px);
   border-radius: var(--radius);
-  padding: 30px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
   transition: 0.4s ease;
 }
 
 .card:hover {
-  transform: translateY(-10px) scale(1.02);
+  transform: translateY(-10px);
   box-shadow: var(--glow);
-}
-
-.card h3 {
-  margin-top: 0;
 }
 
 .card p {
   color: var(--muted);
+  flex-grow: 1;
 }
 
-/* =======================
-   FOOTER
-======================= */
+.book-btn {
+  margin-top: 25px;
+  padding: 12px;
+  border-radius: 10px;
+  text-align: center;
+  background: rgba(56,189,248,0.15);
+  border: 1px solid rgba(56,189,248,0.4);
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.book-btn:hover {
+  background: var(--accent);
+  color: #020617;
+}
+
+/* ================= FOOTER ================= */
 footer {
-  padding: 60px;
+  padding: 80px 60px 40px;
   border-top: 1px solid var(--border);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 40px;
+}
+
+footer h4 {
+  margin-bottom: 15px;
+}
+
+footer a {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 10px;
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: var(--accent);
+}
+
+.footer-bottom {
+  margin-top: 40px;
   text-align: center;
   color: var(--muted);
+  font-size: 14px;
 }
 </style>
 </head>
@@ -178,87 +201,90 @@ footer {
 <body>
 
 <header>
-  <div class="logo">SECUVIA</div>
+  <div class="logo">
+    <img src="logo.svg" alt="Secuvia Logo">
+  </div>
   <nav>
     <a href="#">Home</a>
     <a href="#">Services</a>
     <a href="#">Blog</a>
     <a href="#">Contact</a>
+    <a href="#" class="login-btn">Log In</a>
   </nav>
 </header>
 
 <main class="page">
 
-<!-- HERO -->
 <section class="hero">
   <div>
     <h1>Enterprise-grade security<br>before attackers strike</h1>
     <p>Trusted by startups and enterprises to identify vulnerabilities before they become breaches.</p>
     <a class="cta" href="#">Request Security Review</a>
   </div>
-
-  <!-- LOTTIE -->
   <div id="lottie-security"></div>
 </section>
 
-<!-- SERVICES -->
 <section class="services">
   <div class="card">
     <h3>Startup Security Check</h3>
     <p>Fast, affordable security testing for early-stage companies.</p>
+    <a href="#" class="book-btn">Book Now</a>
   </div>
+
   <div class="card">
     <h3>Web Application Audit</h3>
     <p>Deep manual + automated testing for APIs & web apps.</p>
+    <a href="#" class="book-btn">Book Now</a>
   </div>
+
   <div class="card">
     <h3>Mobile App Security</h3>
     <p>Android & iOS audits before launch or compliance.</p>
+    <a href="#" class="book-btn">Book Now</a>
   </div>
 </section>
 
 </main>
 
 <footer>
-  © 2026 Secuvia — Enterprise Cybersecurity
+  <div class="footer-grid">
+    <div>
+      <h4>Secuvia</h4>
+      <p style="color:var(--muted)">Enterprise-grade cybersecurity audits and security research.</p>
+    </div>
+
+    <div>
+      <h4>Services</h4>
+      <a href="#">Startup Security</a>
+      <a href="#">Web Audit</a>
+      <a href="#">Mobile Audit</a>
+    </div>
+
+    <div>
+      <h4>Company</h4>
+      <a href="#">About</a>
+      <a href="#">Blog</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Secuvia. All rights reserved.
+  </div>
 </footer>
 
 <script>
-/* =======================
-   PAGE TRANSITION
-======================= */
-gsap.to(".page", {
-  opacity: 1,
-  y: 0,
-  duration: 1,
-  ease: "power3.out"
-});
+gsap.to(".page", { opacity: 1, y: 0, duration: 1 });
 
-/* =======================
-   HERO ANIMATION
-======================= */
-gsap.from(".hero h1", { opacity: 0, y: 40, duration: 1 });
-gsap.from(".hero p", { opacity: 0, y: 30, delay: 0.3 });
-gsap.from(".cta", { opacity: 0, scale: 0.9, delay: 0.6 });
-
-/* =======================
-   SERVICE SCROLL ANIMATION
-======================= */
 gsap.utils.toArray(".card").forEach(card => {
   gsap.from(card, {
-    scrollTrigger: {
-      trigger: card,
-      start: "top 85%"
-    },
+    scrollTrigger: { trigger: card, start: "top 85%" },
     opacity: 0,
     y: 60,
     duration: 0.8
   });
 });
 
-/* =======================
-   LOTTIE SECURITY ANIMATION
-======================= */
 lottie.loadAnimation({
   container: document.getElementById("lottie-security"),
   renderer: "svg",
