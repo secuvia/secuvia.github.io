@@ -55,7 +55,26 @@ if (localStorage.getItem("auth") !== "true") {
   <div class="card">Last Audit: Web App</div>
   <div class="card">Next Scan: Scheduled</div>
 </main>
+<h2>Client Dashboard</h2>
 
+<div id="reports"></div>
+
+<script>
+fetch("api/reports.php",{
+  headers:{ Authorization:"Bearer "+localStorage.token }
+})
+.then(r=>r.json())
+.then(data=>{
+  data.forEach(r=>{
+    reports.innerHTML+=`
+      <div>
+        <h4>${r.title}</h4>
+        <b>${r.severity}</b>
+        <p>${r.content}</p>
+      </div>`;
+  });
+});
+</script>
 <script>
 function logout() {
   localStorage.removeItem("auth");
