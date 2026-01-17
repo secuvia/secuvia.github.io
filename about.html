@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+<script src="https://unpkg.com/three@0.158.0/build/three.min.js"></script>
 
 <style>
 :root{
@@ -21,59 +21,31 @@
 body{
   margin:0;
   font-family:Inter;
-  background:radial-gradient(circle at top,#020617,#000);
+  background:var(--bg);
   color:var(--text);
 }
 
-/* ===== HEADER ===== */
+/* HEADER */
 .header{
   display:flex;
   justify-content:space-between;
   align-items:center;
   padding:18px 40px;
   border-bottom:1px solid var(--border);
-  backdrop-filter:blur(14px);
+  backdrop-filter:blur(16px);
 }
-.logo{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-weight:700;
-}
+.logo{display:flex;gap:10px;align-items:center;font-weight:700}
 .logo img{height:34px}
-.nav{
-  display:flex;
-  gap:24px;
-  align-items:center;
-}
-.nav a{
-  color:var(--text);
-  text-decoration:none;
-  font-weight:500;
-  position:relative;
-}
-.nav a::after{
-  content:"";
-  position:absolute;
-  bottom:-6px;left:0;
-  width:0;height:2px;
-  background:var(--accent);
-  transition:.3s;
-}
-.nav a:hover::after{width:100%}
+.nav{display:flex;gap:24px;align-items:center}
+.nav a{color:var(--text);text-decoration:none}
 .login-btn{
+  background:var(--accent);
   padding:8px 16px;
   border-radius:999px;
-  background:var(--accent);
-  color:#fff;
 }
 
-/* ===== COMMON ===== */
-.container{
-  max-width:1200px;
-  margin:auto;
-  padding:100px 24px;
-}
+/* COMMON */
+.container{max-width:1200px;margin:auto;padding:90px 24px}
 .glass{
   background:var(--glass);
   border:1px solid var(--border);
@@ -82,67 +54,85 @@ body{
   padding:32px;
 }
 
-/* ===== ABOUT ===== */
-.about-hero h1{
-  font-size:44px;
-  line-height:1.1;
+/* STRIDE */
+.stride{display:flex;flex-wrap:wrap;gap:10px}
+.stride button{
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:8px 14px;
+  border-radius:999px;
+  cursor:pointer;
 }
-.about-grid{
-  margin-top:80px;
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-  gap:32px;
+.stride button.active{background:var(--accent)}
+
+/* MODEL */
+.model-wrapper{position:relative;margin-top:60px;text-align:center}
+svg{max-width:700px;width:100%}
+.node{fill:#020617;stroke:var(--accent);stroke-width:2}
+.attack{stroke:#60a5fa;stroke-width:2;stroke-dasharray:6 6;fill:none}
+.tooltip{
+  position:absolute;
+  background:#020617;
+  border:1px solid var(--border);
+  padding:10px 14px;
+  border-radius:12px;
+  font-size:13px;
+  pointer-events:none;
+  opacity:0;
 }
 
-/* ===== THREAT MODEL ===== */
-.threat-model{
-  margin-top:100px;
-  text-align:center;
-}
-svg{
-  max-width:700px;
-  width:100%;
-}
-.node{
-  fill:#020617;
-  stroke:var(--accent);
-  stroke-width:2;
-}
-.attack{
-  stroke:rgba(37,99,235,.8);
-  stroke-width:2;
-  stroke-dasharray:6 6;
-  fill:none;
-}
+/* WEBGL */
+#flow{position:absolute;inset:0;z-index:-1}
 
-/* ===== SOCIAL ===== */
-.socials{
-  display:flex;
-  gap:20px;
-  justify-content:center;
-  margin-top:80px;
-}
-.socials a{
-  width:44px;height:44px;
+/* SOCIAL COUNTERS */
+.social-counters{
+  margin:100px auto 40px;
   display:grid;
-  place-items:center;
-  border-radius:50%;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:24px;
+  max-width:1000px;
+}
+.counter{
   background:var(--glass);
   border:1px solid var(--border);
+  backdrop-filter:blur(18px);
+  border-radius:22px;
+  padding:26px 18px;
+  text-align:center;
+  transition:.3s;
+}
+.counter:hover{
+  transform:translateY(-6px);
+  box-shadow:0 0 40px rgba(37,99,235,.45);
+}
+.counter span{
+  font-size:32px;
+  font-weight:700;
+  display:block;
+}
+.counter p{color:var(--muted);margin:6px 0 0}
+
+/* ICON ROW */
+.socials{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  margin-bottom:80px;
+}
+.socials a{
+  width:48px;height:48px;
+  border-radius:50%;
+  background:var(--glass);
+  display:grid;
+  place-items:center;
   transition:.3s;
 }
 .socials a:hover{
   background:var(--accent);
-  transform:translateY(-4px);
+  transform:translateY(-6px);
 }
-.socials svg{width:20px;fill:#fff}
-
-/* ===== FOOTER ===== */
-footer{
-  text-align:center;
-  padding:40px;
-  color:var(--muted);
-}
+.socials svg{width:22px;fill:#fff}
 </style>
 </head>
 
@@ -150,10 +140,9 @@ footer{
 
 <header class="header">
   <div class="logo">
-    <img src="images/secuvia-logo.png" alt="Secuvia Logo">
+    <img src="images/secuvia-logo.png">
     <span>Secuvia</span>
   </div>
-
   <nav class="nav">
     <a href="index.html">Home</a>
     <a href="services.html">Services</a>
@@ -165,59 +154,125 @@ footer{
 
 <main class="container">
 
-  <!-- ABOUT -->
-  <section class="about-hero glass">
-    <h1>Security is not a feature.<br>It’s an adversarial discipline.</h1>
-    <p>
-      At Secuvia, we design security by thinking like attackers,
-      validating every assumption, and modeling real-world threats.
-    </p>
-  </section>
+<section class="glass">
+<h1>Interactive Threat Model</h1>
 
-  <!-- THREAT MODEL -->
-  <section class="threat-model">
-    <h2>Threat Model Overview</h2>
+<div class="stride">
+  <button class="active" onclick="filterStride('all',this)">All</button>
+  <button onclick="filterStride('spoofing',this)">Spoofing</button>
+  <button onclick="filterStride('tampering',this)">Tampering</button>
+  <button onclick="filterStride('dos',this)">DoS</button>
+  <button onclick="filterStride('info',this)">Info Disclosure</button>
+</div>
 
-    <svg viewBox="0 0 600 400">
-      <!-- Nodes -->
-      <circle class="node" cx="300" cy="80" r="40"/>
-      <text x="300" y="85" text-anchor="middle" fill="#fff">User</text>
+<div class="model-wrapper">
+<canvas id="flow"></canvas>
 
-      <circle class="node" cx="120" cy="300" r="45"/>
-      <text x="120" y="305" text-anchor="middle" fill="#fff">Attacker</text>
+<svg viewBox="0 0 600 400">
+  <circle class="node" cx="300" cy="80" r="40"/>
+  <text x="300" y="85" text-anchor="middle" fill="#fff">User</text>
 
-      <circle class="node" cx="300" cy="300" r="45"/>
-      <text x="300" y="305" text-anchor="middle" fill="#fff">API</text>
+  <circle class="node" cx="120" cy="300" r="45"/>
+  <text x="120" y="305" text-anchor="middle" fill="#fff">Attacker</text>
 
-      <circle class="node" cx="480" cy="300" r="45"/>
-      <text x="480" y="305" text-anchor="middle" fill="#fff">Database</text>
+  <circle class="node" cx="300" cy="300" r="45"/>
+  <text x="300" y="305" text-anchor="middle" fill="#fff">API</text>
 
-      <!-- Attack paths -->
-      <path class="attack" d="M120 255 L280 115"/>
-      <path class="attack" d="M120 300 L260 300"/>
-      <path class="attack" d="M300 300 L440 300"/>
-    </svg>
-  </section>
+  <circle class="node" cx="480" cy="300" r="45"/>
+  <text x="480" y="305" text-anchor="middle" fill="#fff">DB</text>
 
-  <!-- SOCIAL -->
-  <div class="socials">
-    <a href="#"><svg viewBox="0 0 24 24"><path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm5 5.2c1.9 0 3.4 1.5 3.4 3.4S13.9 14 12 14s-3.4-1.5-3.4-3.4S10.1 7.2 12 7.2zm0 1.6a1.8 1.8 0 100 3.6 1.8 1.8 0 000-3.6z"/></svg></a>
-    <a href="#"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 10v6M8 8v.01M12 10v6M16 12v4"/></svg></a>
-    <a href="#"><svg viewBox="0 0 24 24"><path d="M22 5.9c-.8.4-1.6.6-2.5.8.9-.5 1.5-1.3 1.8-2.3-.8.5-1.7.9-2.7 1.1A4.2 4.2 0 0012 9.5a12 12 0 01-8.7-4.4s-2.6 4.5 3.2 7.4c-.7 0-1.4-.2-2-.5 0 2.3 1.6 4.2 3.7 4.6-.6.2-1.3.2-1.9.1.5 1.8 2.2 3.1 4.2 3.1A8.5 8.5 0 012 19.5 12 12 0 008.5 21c7.8 0 12.1-6.4 12.1-12v-.5z"/></svg></a>
-    <a href="#"><svg viewBox="0 0 24 24"><path d="M23 7s-.2-1.7-.9-2.4c-.9-.9-1.9-.9-2.4-1C16.3 3 12 3 12 3s-4.3 0-7.7.6c-.5.1-1.5.1-2.4 1C1.2 5.3 1 7 1 7S.8 9 .8 11v2c0 2 .2 4 .2 4s.2 1.7.9 2.4c.9.9 2.1.9 2.6 1 1.9.2 7.5.6 7.5.6s4.3 0 7.7-.6c.5-.1 1.5-.1 2.4-1 .7-.7.9-2.4.9-2.4s.2-2 .2-4v-2c0-2-.2-4-.2-4zM9.7 14.6V8.9l5.5 2.9-5.5 2.8z"/></svg></a>
-  </div>
+  <path class="attack spoofing" data-tip="Credential spoofing" d="M120 255 L280 115"/>
+  <path class="attack tampering" data-tip="Request tampering" d="M120 300 L260 300"/>
+  <path class="attack dos info" data-tip="Data exfiltration" d="M300 300 L440 300"/>
+</svg>
+
+<div class="tooltip" id="tip"></div>
+</div>
+</section>
+
+<!-- SOCIAL COUNTERS -->
+<section class="social-counters">
+  <div class="counter" data-count="12800"><span>0</span><p>LinkedIn</p></div>
+  <div class="counter" data-count="9400"><span>0</span><p>Twitter / X</p></div>
+  <div class="counter" data-count="5600"><span>0</span><p>Instagram</p></div>
+  <div class="counter" data-count="3200"><span>0</span><p>YouTube</p></div>
+  <div class="counter" data-count="4100"><span>0</span><p>GitHub</p></div>
+</section>
+
+<!-- ICON LINKS -->
+<div class="socials">
+  <a href="https://linkedin.com" target="_blank">in</a>
+  <a href="https://twitter.com" target="_blank">X</a>
+  <a href="https://instagram.com" target="_blank">IG</a>
+  <a href="https://youtube.com" target="_blank">YT</a>
+  <a href="https://github.com" target="_blank">GH</a>
+</div>
 
 </main>
 
-<footer>
-© 2026 Secuvia — Offensive Security & Research
-</footer>
-
 <script>
-gsap.from(".about-hero",{y:40,opacity:0,duration:1});
-gsap.from(".node",{scale:0,stagger:.2,duration:.6});
-gsap.from(".attack",{strokeDashoffset:200,repeat:-1,duration:4,ease:"linear"});
-gsap.from(".socials a",{y:20,opacity:0,stagger:.1});
+/* STRIDE FILTER */
+function filterStride(type,btn){
+  document.querySelectorAll(".stride button").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  document.querySelectorAll(".attack").forEach(p=>{
+    p.style.opacity = type==="all" || p.classList.contains(type) ? 1 : .1;
+  });
+}
+
+/* TOOLTIP */
+const tip=document.getElementById("tip");
+document.querySelectorAll(".attack").forEach(p=>{
+  p.onmousemove=e=>{
+    tip.textContent=p.dataset.tip;
+    tip.style.left=e.pageX+12+"px";
+    tip.style.top=e.pageY+12+"px";
+    tip.style.opacity=1;
+  };
+  p.onmouseleave=()=>tip.style.opacity=0;
+});
+
+/* WEBGL FLOW */
+const flow=document.getElementById("flow");
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,1000);
+cam.position.z=5;
+const r=new THREE.WebGLRenderer({canvas:flow,alpha:true});
+r.setSize(innerWidth,innerHeight);
+
+const g=new THREE.BufferGeometry();
+const pts=new Float32Array(3000).map(()=> (Math.random()-.5)*6 );
+g.setAttribute("position",new THREE.BufferAttribute(pts,3));
+const p=new THREE.Points(g,new THREE.PointsMaterial({color:0x60a5fa,size:.03}));
+scene.add(p);
+
+(function animate(){
+  p.rotation.y+=.001;
+  r.render(scene,cam);
+  requestAnimationFrame(animate);
+})();
+
+/* COUNTER ANIMATION */
+const counters=document.querySelectorAll(".counter");
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      counters.forEach(c=>{
+        const target=+c.dataset.count;
+        const el=c.querySelector("span");
+        let cur=0;
+        const step=Math.ceil(target/120);
+        (function count(){
+          cur+=step;
+          if(cur>=target) el.textContent=target.toLocaleString();
+          else{el.textContent=cur.toLocaleString();requestAnimationFrame(count)}
+        })();
+      });
+      io.disconnect();
+    }
+  });
+},{threshold:.4});
+io.observe(document.querySelector(".social-counters"));
 </script>
 
 </body>
