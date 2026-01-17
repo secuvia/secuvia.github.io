@@ -2,12 +2,120 @@
 <html lang="en">
 <head>
   <title>Secuvia Blog | Security Research Writeups</title>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Bug bounty writeups and security research by Secuvia.">
 
-  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background: #f5f7fa;
+      color: #333;
+    }
+
+    header {
+      background: #0a1f44;
+      color: white;
+      padding: 1rem 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    header .container {
+      width: 90%;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 1rem;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #00d8ff;
+    }
+
+    section.container {
+      width: 90%;
+      margin: 2rem auto;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      animation: fadeIn 1s ease;
+    }
+
+    th, td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid #ccc;
+    }
+
+    th {
+      background: #0a1f44;
+      color: white;
+    }
+
+    tr {
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    tr:hover {
+      transform: scale(1.02);
+      background: rgba(0, 216, 255, 0.1);
+    }
+
+    a.button {
+      display: inline-block;
+      padding: 0.4rem 0.8rem;
+      background: #00d8ff;
+      color: #0a1f44;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+
+    a.button:hover {
+      background: #009ecf;
+      color: white;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem 0;
+      background: #0a1f44;
+      color: white;
+      margin-top: 2rem;
+    }
+
+    footer a {
+      color: #00d8ff;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
 </head>
 <body>
 
@@ -22,34 +130,35 @@
 </header>
 
 <section class="container">
-
-  <!-- BLOG POST -->
-  <div class="card">
-    <h2>🕵️‍♂️ Reading JavaScript Like a Hacker</h2>
-    <p></p>
-    <a class="button"
-       href="https://medium.com/@Purushothamr/️-️-reading-javascript-like-a-hacker-0d77acae5a68"
-       target="_blank">
-       Read on Medium →
-    </a>
-  </div>
-
-  <!-- BLOG POST -->
-  <div class="card">
-    <h2>🕵️‍♂️ My Complete Recon Workflow for Bug Bounty Hunting (2025 Edition)</h2>
-    <p>If you want to find real bugs, you have to start with real recon.</p>
-    <a class="button"
-       href="https://medium.com/@Purushothamr/️-️-my-complete-recon-workflow-for-bug-bounty-hunting-2025-edition-587b903385c0"
-       target="_blank">
-       Read on Medium →
-    </a>
-  </div>
-
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Read</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>🕵️‍♂️ Reading JavaScript Like a Hacker</td>
+        <td>Learn how to analyze JavaScript like a security researcher.</td>
+        <td>
+          <a class="button" href="https://medium.com/@Purushothamr/️-️-reading-javascript-like-a-hacker-0d77acae5a68" target="_blank">Read on Medium →</a>
+        </td>
+      </tr>
+      <tr>
+        <td>🕵️‍♂️ My Complete Recon Workflow for Bug Bounty Hunting (2025 Edition)</td>
+        <td>If you want to find real bugs, you have to start with real recon.</td>
+        <td>
+          <a class="button" href="https://medium.com/@Purushothamr/️-️-my-complete-recon-workflow-for-bug-bounty-hunting-2025-edition-587b903385c0" target="_blank">Read on Medium →</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
 </section>
 
 <footer>
-  © 2026 Secuvia Blog |
-  <a href="https://medium.com/@Purushothamr" target="_blank">Medium</a>
+  © 2026 Secuvia Blog | <a href="https://medium.com/@Purushothamr" target="_blank">Medium</a>
 </footer>
 
 </body>
