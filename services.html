@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Secuvia | Services & Pricing</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<style>
+:root{
+  --bg:#020617;
+  --card:rgba(255,255,255,.08);
+  --border:rgba(255,255,255,.12);
+  --text:#e5e7eb;
+  --muted:#94a3b8;
+  --accent:#38bdf8;
+  --radius:16px;
+  --glow:0 0 40px rgba(56,189,248,.35);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Inter,sans-serif;
+  background:radial-gradient(circle at top,#020617,#000);
+  color:var(--text);
+  opacity:0;
+}
+
+/* HEADER */
+header{
+  padding:18px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo img{
+  height:36px;
+}
+
+.logo span{
+  font-size:22px;
+  font-weight:600;
+}
+
+nav a{
+  margin-left:26px;
+  color:var(--text);
+  text-decoration:none;
+  position:relative;
+}
+
+nav a::after{
+  content:"";
+  position:absolute;
+  bottom:-6px;
+  left:0;
+  width:0;
+  height:2px;
+  background:var(--accent);
+  transition:.3s;
+}
+
+nav a:hover::after{width:100%}
+
+/* HERO */
+.hero{
+  padding:120px 60px 80px;
+  text-align:center;
+}
+
+.hero h1{
+  font-size:52px;
+}
+
+.hero p{
+  max-width:700px;
+  margin:20px auto;
+  color:var(--muted);
+  font-size:18px;
+}
+
+/* PRICING */
+.pricing{
+  padding:80px 60px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:32px;
+  backdrop-filter:blur(20px);
+  transition:.4s;
+  position:relative;
+}
+
+.card:hover{
+  transform:translateY(-12px);
+  box-shadow:var(--glow);
+}
+
+.price{
+  font-size:32px;
+  font-weight:700;
+  color:var(--accent);
+  margin:20px 0;
+}
+
+.card ul{
+  padding-left:18px;
+  color:var(--muted);
+}
+
+.card li{margin-bottom:8px}
+
+.cta{
+  display:block;
+  margin-top:25px;
+  padding:14px;
+  text-align:center;
+  border-radius:10px;
+  background:linear-gradient(135deg,#38bdf8,#0ea5e9);
+  color:#020617;
+  text-decoration:none;
+  font-weight:600;
+}
+
+/* CONTACT */
+.contact{
+  padding:100px 60px;
+  max-width:900px;
+  margin:auto;
+}
+
+.contact form{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:40px;
+  backdrop-filter:blur(20px);
+}
+
+input,textarea,button{
+  width:100%;
+  padding:14px;
+  margin-bottom:16px;
+  border-radius:10px;
+  border:none;
+  font-family:inherit;
+}
+
+input,textarea{
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--border);
+  color:var(--text);
+}
+
+textarea{min-height:120px}
+
+button{
+  background:linear-gradient(135deg,#38bdf8,#0ea5e9);
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+  padding:40px;
+  text-align:center;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <img src="images/secuvia-logo.png">
+    <span>Secuvia</span>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="blog.html">Blog</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Security Services & Pricing</h1>
+  <p>Professional penetration testing and security audits trusted by startups and enterprises.</p>
+</section>
+
+<section class="pricing">
+
+  <div class="card">
+    <h3>Startup Security Check</h3>
+    <p>Perfect for early-stage startups.</p>
+    <div class="price">₹25,000</div>
+    <ul>
+      <li>Basic vulnerability scan</li>
+      <li>OWASP Top 10</li>
+      <li>Summary report</li>
+    </ul>
+    <a href="#contact" class="cta">Get Started</a>
+  </div>
+
+  <div class="card">
+    <h3>Web Application Audit</h3>
+    <p>In-depth testing for web & APIs.</p>
+    <div class="price">₹50,000</div>
+    <ul>
+      <li>Manual + automated testing</li>
+      <li>API & auth testing</li>
+      <li>Detailed remediation report</li>
+    </ul>
+    <a href="#contact" class="cta">Book Audit</a>
+  </div>
+
+  <div class="card">
+    <h3>Mobile App Security</h3>
+    <p>Android app security testing.</p>
+    <div class="price">₹80,000</div>
+    <ul>
+      <li>Reverse engineering</li>
+      <li>Runtime manipulation</li>
+      <li>Play Store readiness</li>
+    </ul>
+    <a href="#contact" class="cta">Secure App</a>
+  </div>
+
+</section>
+
+<section class="contact" id="contact">
+  <h2 style="text-align:center;margin-bottom:20px">Contact Secuvia</h2>
+
+  <form action="https://formspree.io/f/meeeepoj" method="POST">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <textarea name="message" placeholder="Tell us about your project" required></textarea>
+    <button>Send Message</button>
+  </form>
+
+  <p style="text-align:center;margin-top:14px;font-size:14px;color:var(--muted)">
+    Testing is performed only with written authorization.
+  </p>
+</section>
+
+<footer>
+  © 2026 Secuvia — All rights reserved.
+</footer>
+
+<script>
+gsap.to("body",{opacity:1,duration:.8});
+
+gsap.utils.toArray(".card").forEach(card=>{
+  gsap.from(card,{
+    scrollTrigger:{trigger:card,start:"top 85%"},
+    opacity:0,
+    y:60,
+    duration:.8
+  });
+});
+</script>
+
+</body>
+</html>
+
