@@ -5,9 +5,18 @@
 <title>Secuvia | Cybersecurity Made Simple for Small Businesses</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="description" content="Secuvia provides small business cybersecurity with security assessments, threat monitoring, compliance support, and employee training.">
+<meta name="description" content="Secuvia helps small businesses protect against cyber threats with security assessments, threat monitoring, compliance support, and employee training.">
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- 🔧 Conversion Analytics (GA4 Placeholder) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXX'); // Replace with real GA4 ID
+</script>
 
 <style>
 :root{
@@ -40,7 +49,7 @@ header{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  padding:28px 90px;
+  padding:26px 90px;
 }
 
 .logo{
@@ -49,10 +58,13 @@ header{
   gap:14px;
 }
 
-.logo svg{width:46px;height:46px}
+.logo img{
+  width:52px;
+  height:auto;
+}
 
 .logo span{
-  font-size:28px;
+  font-size:26px;
   font-weight:600;
 }
 
@@ -69,8 +81,8 @@ section{
   padding:120px 100px;
 }
 
-h1{font-size:58px;letter-spacing:-.02em}
-h2{font-size:40px;margin-bottom:12px}
+h1{font-size:56px;letter-spacing:-.02em}
+h2{font-size:40px;margin-bottom:10px}
 h3{font-size:20px}
 
 p{color:var(--muted)}
@@ -83,7 +95,7 @@ p{color:var(--muted)}
 
 .cta{
   display:inline-block;
-  margin-top:36px;
+  margin-top:34px;
   padding:16px 34px;
   border-radius:14px;
   background:var(--gradient);
@@ -105,7 +117,6 @@ p{color:var(--muted)}
   margin-top:60px;
 }
 
-/* STANDARD CARD */
 .card{
   background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
   border:1px solid var(--border);
@@ -132,28 +143,14 @@ p{color:var(--muted)}
 }
 
 .promo{
-  position:relative;
   background:linear-gradient(180deg,rgba(56,189,248,.18),rgba(255,255,255,.03));
   border:1px solid rgba(56,189,248,.35);
   border-radius:22px;
   padding:40px;
-  transition:.35s ease;
 }
-
-.promo::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  border-radius:22px;
-  box-shadow:0 0 80px rgba(56,189,248,.15);
-  opacity:0;
-  transition:.35s;
-}
-
-.promo:hover::after{opacity:1}
 
 .promo h3{font-size:22px}
-.promo p{margin:16px 0 24px}
+.promo p{margin:14px 0 22px}
 
 .promo a{
   color:var(--accent);
@@ -213,18 +210,7 @@ input{
 
 <header>
   <div class="logo">
-    <svg viewBox="0 0 120 120" fill="none">
-      <rect x="6" y="6" width="108" height="108" rx="24"
-        stroke="#38BDF8" stroke-width="6"/>
-      <path d="M75 40C72 34 64 30 56 30
-               C44 30 36 36 36 44
-               C36 52 42 56 56 60
-               C70 64 76 68 76 76
-               C76 86 66 92 54 92
-               C44 92 36 86 34 78"
-        stroke="#38BDF8" stroke-width="6"
-        stroke-linecap="round"/>
-    </svg>
+    <img src="secuvia-logo.png" alt="Secuvia Security">
     <span>Secuvia</span>
   </div>
   <nav>
@@ -239,54 +225,58 @@ input{
 <section class="hero">
   <h1>Cybersecurity made simple<br>for small businesses</h1>
   <p>
-    Prevent cyber risks with clear assessments, real-time monitoring,
-    compliance support, and employee training — all in one platform.
+    Secuvia helps you prevent cyber risks with clear security assessments,
+    continuous monitoring, compliance support, and practical employee training.
   </p>
-  <a href="#contact" class="cta">Get a Free Security Overview</a>
+  <a href="#contact" class="cta"
+     onclick="gtag('event','cta_click',{event_category:'conversion',event_label:'free_security_overview'})">
+     Get a Free Security Overview
+  </a>
 </section>
 
-<!-- PROMOTIONAL PRODUCTS -->
 <section>
   <h2>Featured Security Solutions</h2>
-  <p>Our most trusted protection services for growing businesses.</p>
+  <p>Focused protection where small businesses are most vulnerable.</p>
 
   <div class="promo-grid">
     <div class="promo">
-      <h3>Website Security Audit</h3>
-      <p>Uncover vulnerabilities and misconfigurations before attackers do.</p>
-      <a href="#contact">Request Audit →</a>
+      <h3>Security Assessment</h3>
+      <p>Understand your real risk exposure with a clear, actionable report.</p>
+      <a href="#contact">Request Assessment →</a>
     </div>
     <div class="promo">
-      <h3>24/7 Threat Monitoring</h3>
-      <p>Continuous monitoring to detect suspicious activity in real time.</p>
-      <a href="#contact">Start Monitoring →</a>
+      <h3>Threat Monitoring</h3>
+      <p>Early detection of suspicious activity before it becomes a breach.</p>
+      <a href="#contact">Enable Monitoring →</a>
     </div>
     <div class="promo">
-      <h3>Cyber Compliance Starter</h3>
-      <p>Ready-to-use compliance templates and security policies.</p>
-      <a href="#contact">View Templates →</a>
+      <h3>Compliance Support</h3>
+      <p>Simple templates and guidance to meet regulatory expectations.</p>
+      <a href="#contact">View Compliance Tools →</a>
     </div>
   </div>
 </section>
 
 <section id="products">
   <h2>Products & Services</h2>
-  <p>Complete cybersecurity coverage without complexity.</p>
+  <p>Everything you need to stay secure—without unnecessary complexity.</p>
 
   <div class="grid">
-    <div class="card"><h3>Security Assessment</h3><p>Identify vulnerabilities early.</p></div>
-    <div class="card"><h3>Threat Monitoring</h3><p>Detect suspicious activity.</p></div>
-    <div class="card"><h3>Incident Response</h3><p>Expert guidance during incidents.</p></div>
-    <div class="card"><h3>Compliance Templates</h3><p>Simple documentation.</p></div>
-    <div class="card"><h3>Employee Training</h3><p>Reduce human risk.</p></div>
+    <div class="card"><h3>Security Assessment</h3><p>Identify vulnerabilities before attackers do.</p></div>
+    <div class="card"><h3>Threat Monitoring</h3><p>Continuous visibility into suspicious activity.</p></div>
+    <div class="card"><h3>Incident Response</h3><p>Expert guidance when issues arise.</p></div>
+    <div class="card"><h3>Compliance Templates</h3><p>Ready-to-use documentation.</p></div>
+    <div class="card"><h3>Employee Training</h3><p>Reduce human-related security risks.</p></div>
   </div>
 </section>
 
 <section id="pricing">
   <h2>Pricing</h2>
+  <p>Transparent plans designed for growing businesses.</p>
+
   <div class="grid">
-    <div class="card"><h3>Starter</h3><div class="price">₹4,999 / mo</div><p>Basic protection.</p></div>
-    <div class="card"><h3>Professional</h3><div class="price">₹14,999 / mo</div><p>Full monitoring & response.</p></div>
+    <div class="card"><h3>Starter</h3><div class="price">₹4,999 / mo</div><p>Essential protection for small teams.</p></div>
+    <div class="card"><h3>Professional</h3><div class="price">₹14,999 / mo</div><p>Advanced monitoring and response.</p></div>
     <div class="card"><h3>Enterprise</h3><div class="price">Custom</div><p>Tailored security programs.</p></div>
   </div>
 </section>
@@ -310,6 +300,7 @@ input{
       <input placeholder="Your email">
     </div>
   </div>
+
   <div class="footer-bottom">
     © 2026 Secuvia.in — All rights reserved.
   </div>
