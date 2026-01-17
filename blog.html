@@ -2,23 +2,13 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<title>Secuvia Insights</title>
+<title>Secuvia</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
-<meta http-equiv="Content-Security-Policy"
-content="
-default-src 'self';
-img-src 'self' https:;
-style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-font-src https://fonts.gstatic.com;
-script-src 'self';
-">
-
-<meta http-equiv="X-Frame-Options" content="DENY">
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+/* ================= THEME ================= */
 :root{
   --bg:#f8fafc;
   --card:#ffffff;
@@ -32,7 +22,7 @@ script-src 'self';
   --card:#020617;
   --text:#e5e7eb;
   --muted:#94a3b8;
-  --border:rgba(255,255,255,.1);
+  --border:rgba(255,255,255,.12);
 }
 *{box-sizing:border-box}
 body{
@@ -40,8 +30,10 @@ body{
   font-family:Inter;
   background:var(--bg);
   color:var(--text);
-  transition:.4s;
+  transition:.4s ease;
 }
+
+/* ================= HEADER ================= */
 header{
   padding:20px 40px;
   display:flex;
@@ -49,8 +41,22 @@ header{
   align-items:center;
   border-bottom:1px solid var(--border);
 }
-header strong{font-size:20px}
-header button{
+.logo{font-weight:700;font-size:20px}
+nav{display:flex;gap:24px;align-items:center}
+.nav-link{
+  text-decoration:none;
+  color:var(--text);
+  font-weight:600;
+  position:relative;
+}
+.nav-link.active::after{
+  content:"";
+  position:absolute;
+  left:0;bottom:-6px;
+  width:100%;height:2px;
+  background:var(--accent);
+}
+.theme-btn{
   border:none;
   background:var(--accent);
   color:#fff;
@@ -58,24 +64,23 @@ header button{
   border-radius:999px;
   cursor:pointer;
 }
+
+/* ================= PAGE TRANSITION ================= */
+#app{
+  min-height:calc(100vh - 80px);
+  opacity:1;
+  transition:.4s ease;
+}
+.fade-out{
+  opacity:0;
+  transform:translateY(10px);
+}
+
+/* ================= COMMON ================= */
 .container{
   max-width:1200px;
   margin:auto;
   padding:70px 24px;
-  animation:fade .6s ease;
-}
-@keyframes fade{from{opacity:0;transform:translateY(20px)}}
-.controls{
-  display:flex;
-  justify-content:center;
-  gap:14px;
-  margin-bottom:40px;
-}
-.controls input{
-  padding:10px 16px;
-  border-radius:999px;
-  border:1px solid var(--border);
-  width:260px;
 }
 .grid{
   display:grid;
@@ -87,11 +92,11 @@ header button{
   border:1px solid var(--border);
   border-radius:18px;
   padding:26px;
-  transition:.35s;
+  transition:.35s ease;
 }
 .card:hover{
-  transform:translateY(-6px);
-  box-shadow:0 25px 50px rgba(0,0,0,.15);
+  transform:translateY(-8px);
+  box-shadow:0 30px 60px rgba(0,0,0,.15);
 }
 .tag{
   font-size:12px;
@@ -107,62 +112,46 @@ header button{
   font-weight:600;
   text-decoration:none;
 }
-.post{
-  max-width:820px;
-  margin:auto;
-}
-.post pre{
-  background:#020617;
-  color:#e5e7eb;
-  padding:16px;
-  border-radius:12px;
-  overflow:auto;
-}
-.pages{
-  margin-top:40px;
-  display:flex;
-  justify-content:center;
-  gap:10px;
-}
-.pages button{
-  padding:8px 14px;
-  border-radius:8px;
-  border:1px solid var(--border);
-  background:none;
-  cursor:pointer;
-}
-.admin{
-  position:fixed;
-  right:20px;
-  bottom:20px;
-}
-.admin button{
-  padding:14px;
-  border-radius:50%;
-  border:none;
-  background:var(--accent);
-  color:#fff;
-  cursor:pointer;
-  font-size:18px;
-}
-.editor{
+
+/* ================= COMMAND PALETTE ================= */
+.palette{
   position:fixed;
   inset:0;
   background:rgba(0,0,0,.5);
   display:none;
   place-items:center;
+  z-index:999;
 }
-.editor .box{
+.palette-box{
   background:var(--card);
-  padding:30px;
   width:100%;
-  max-width:600px;
-  border-radius:18px;
+  max-width:520px;
+  border-radius:16px;
+  padding:18px;
 }
-.editor input,.editor textarea{
+.palette input{
   width:100%;
-  margin-bottom:14px;
+  padding:14px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  font-size:16px;
+}
+.palette ul{
+  list-style:none;
+  padding:0;margin:12px 0 0;
+}
+.palette li{
   padding:12px;
+  border-radius:10px;
+  cursor:pointer;
+}
+.palette li:hover{
+  background:rgba(37,99,235,.1);
+}
+
+/* ================= MAGNETIC ================= */
+.magnetic{
+  transition:transform .2s ease;
 }
 </style>
 </head>
@@ -170,147 +159,113 @@ header button{
 <body>
 
 <header>
-  <strong>Secuvia Insights</strong>
-  <button onclick="toggleTheme()">🌓</button>
+  <div class="logo">Secuvia</div>
+  <nav>
+    <a href="#home" class="nav-link active magnetic">Home</a>
+    <a href="#blog" class="nav-link magnetic">Blog</a>
+    <button class="theme-btn magnetic" onclick="toggleTheme()">🌓</button>
+  </nav>
 </header>
 
-<div id="app"></div>
+<main id="app"></main>
 
-<div class="admin">
-  <button onclick="openEditor()">✏️</button>
-</div>
-
-<div class="editor" id="editor">
-  <div class="box">
-    <h3>Admin Blog Editor</h3>
-    <input id="title" placeholder="Title">
-    <input id="category" placeholder="Category">
-    <input id="medium" placeholder="Medium URL (optional)">
-    <textarea id="content" rows="8" placeholder="Markdown content"></textarea>
-    <button onclick="savePost()">Save</button>
-    <button onclick="closeEditor()">Close</button>
+<!-- COMMAND PALETTE -->
+<div class="palette" id="palette">
+  <div class="palette-box">
+    <input placeholder="Type a command…" id="cmd">
+    <ul>
+      <li onclick="go('home')">Go to Home</li>
+      <li onclick="go('blog')">Go to Blog</li>
+      <li onclick="toggleTheme()">Toggle Dark Mode</li>
+    </ul>
   </div>
 </div>
 
 <script>
-/* SECURITY HELPERS */
-function escapeHTML(str){
-  return str.replace(/[&<>"']/g,m=>({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  })[m]);
-}
-function safeRedirect(url){
-  try{
-    const u=new URL(url);
-    if(u.hostname.endsWith("medium.com")) location.href=u.href;
-    else alert("Blocked unsafe redirect");
-  }catch{alert("Invalid URL")}
-}
-
-/* THEME */
+/* ================= THEME ================= */
+document.documentElement.dataset.theme=localStorage.theme||"light";
 function toggleTheme(){
   const t=document.documentElement.dataset.theme==="dark"?"light":"dark";
   document.documentElement.dataset.theme=t;
   localStorage.theme=t;
 }
-document.documentElement.dataset.theme=localStorage.theme||"light";
 
-/* MARKDOWN */
-function md(text){
-  text=escapeHTML(text);
-  return text
-    .replace(/^### (.*$)/gim,"<h3>$1</h3>")
-    .replace(/^## (.*$)/gim,"<h2>$1</h2>")
-    .replace(/^# (.*$)/gim,"<h1>$1</h1>")
-    .replace(/```([\s\S]*?)```/g,"<pre><code>$1</code></pre>")
-    .replace(/\*\*(.*?)\*\*/g,"<b>$1</b>")
-    .replace(/\n/g,"<br>");
-}
+/* ================= MAGNETIC ================= */
+document.querySelectorAll(".magnetic").forEach(el=>{
+  el.addEventListener("mousemove",e=>{
+    const r=el.getBoundingClientRect();
+    el.style.transform=`translate(${(e.clientX-r.left-r.width/2)/10}px,${(e.clientY-r.top-r.height/2)/10}px)`;
+  });
+  el.addEventListener("mouseleave",()=>el.style.transform="");
+});
 
-/* DATA */
-let POSTS=JSON.parse(localStorage.getItem("posts"))||[
- {id:1,title:"Welcome to Secuvia",category:"Research",content:"# Hello\nSecure research platform."}
+/* ================= DATA ================= */
+const POSTS=[
+  {id:1,title:"API Security Pitfalls",category:"API",excerpt:"Common API vulnerabilities found during audits."},
+  {id:2,title:"Bug Bounty Lessons",category:"Bug Bounty",excerpt:"Real findings from global programs."}
 ];
 
-/* ROUTER */
+/* ================= RENDER ================= */
 const app=document.getElementById("app");
-const id=new URLSearchParams(location.search).get("id");
-let page=1,perPage=6;
-
-/* LIST */
-function renderList(){
-  const start=(page-1)*perPage;
-  const items=POSTS.slice(start,start+perPage);
+function home(){
   app.innerHTML=`
   <div class="container">
-    <div class="controls">
-      <input placeholder="Search…" oninput="search(this.value)">
-    </div>
+    <h1>Security you can trust</h1>
+    <p class="lead">Premium audits & research by Secuvia.</p>
+  </div>`;
+}
+function blog(){
+  app.innerHTML=`
+  <div class="container">
+    <h1>Insights</h1>
     <div class="grid">
-      ${items.map(p=>`
-        <div class="card">
-          <span class="tag">${escapeHTML(p.category)}</span>
-          <h3>${escapeHTML(p.title)}</h3>
-          <p>${escapeHTML(p.content.slice(0,80))}…</p>
-          <a href="?id=${p.id}">Read →</a>
-        </div>`).join("")}
-    </div>
-    <div class="pages">
-      <button onclick="page=Math.max(1,page-1);renderList()">Prev</button>
-      <button onclick="page++;renderList()">Next</button>
+      ${POSTS.map(p=>`
+      <div class="card">
+        <span class="tag">${p.category}</span>
+        <h3>${p.title}</h3>
+        <p>${p.excerpt}</p>
+      </div>`).join("")}
     </div>
   </div>`;
 }
 
-/* DETAIL */
-function renderPost(p){
-  if(p.medium) return safeRedirect(p.medium);
-  app.innerHTML=`
-    <div class="container post">
-      <h1>${escapeHTML(p.title)}</h1>
-      ${md(p.content)}
-      <br><br><a href="blog.html">← Back</a>
-    </div>`;
+/* ================= SPA NAV ================= */
+function go(page){
+  app.classList.add("fade-out");
+  setTimeout(()=>{
+    page==="home"?home():blog();
+    app.classList.remove("fade-out");
+    setActive(page);
+  },300);
+  closePalette();
 }
-
-/* SEARCH */
-function search(q){
-  POSTS=JSON.parse(localStorage.getItem("posts"))
-    .filter(p=>p.title.toLowerCase().includes(q.toLowerCase()));
-  page=1;
-  renderList();
+function setActive(page){
+  document.querySelectorAll(".nav-link").forEach(a=>a.classList.remove("active"));
+  document.querySelector(`[href="#${page}"]`)?.classList.add("active");
 }
+document.querySelectorAll(".nav-link").forEach(a=>{
+  a.onclick=e=>{
+    e.preventDefault();
+    go(a.getAttribute("href").substring(1));
+  };
+});
 
-/* ADMIN */
-function openEditor(){
-  if(sessionStorage.admin!=="true"){
-    if(prompt("Admin password:")!=="SECURE_ADMIN_123")
-      return alert("Access denied");
-    sessionStorage.admin="true";
+/* ================= COMMAND PALETTE ================= */
+const palette=document.getElementById("palette");
+document.addEventListener("keydown",e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key==="k"){
+    e.preventDefault();
+    palette.style.display="grid";
+    document.getElementById("cmd").focus();
   }
-  editor.style.display="grid";
-}
-function closeEditor(){editor.style.display="none"}
-function savePost(){
-  if(content.value.length<50) return alert("Content too short");
-  POSTS.unshift({
-    id:Date.now(),
-    title:escapeHTML(title.value),
-    category:escapeHTML(category.value),
-    medium:medium.value,
-    content:content.value
-  });
-  localStorage.setItem("posts",JSON.stringify(POSTS));
-  closeEditor();
-  renderList();
+  if(e.key==="Escape") closePalette();
+});
+function closePalette(){
+  palette.style.display="none";
 }
 
-/* INIT */
-if(id){
-  const post=POSTS.find(p=>p.id==id);
-  if(post) renderPost(post);
-  else renderList();
-}else renderList();
+/* ================= INIT ================= */
+location.hash.includes("blog")?blog():home();
 </script>
 
 </body>
