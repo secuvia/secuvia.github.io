@@ -72,7 +72,7 @@ async function login(){
   const password = document.getElementById("password").value;
   const msg = document.getElementById("msg");
 
-  const res = await fetch("api/login.php",{
+  const res = await fetch("images/<>/api/login.php",{
     method:"POST",
     headers:{ "Content-Type":"application/json" },
     body:JSON.stringify({email,password})
