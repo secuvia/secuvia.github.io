@@ -49,25 +49,19 @@ header{
   gap:14px;
 }
 
-.logo svg{
-  width:46px;
-  height:46px;
-}
+.logo svg{width:46px;height:46px}
 
 .logo span{
   font-size:28px;
   font-weight:600;
-  letter-spacing:.3px;
 }
 
 nav a{
   margin-left:36px;
   color:var(--text);
   text-decoration:none;
-  font-weight:500;
   opacity:.85;
 }
-
 nav a:hover{opacity:1}
 
 section{
@@ -75,17 +69,8 @@ section{
   padding:120px 100px;
 }
 
-h1{
-  font-size:58px;
-  line-height:1.1;
-  letter-spacing:-0.02em;
-}
-
-h2{
-  font-size:40px;
-  margin-bottom:12px;
-}
-
+h1{font-size:58px;letter-spacing:-.02em}
+h2{font-size:40px;margin-bottom:12px}
 h3{font-size:20px}
 
 p{color:var(--muted)}
@@ -105,14 +90,14 @@ p{color:var(--muted)}
   color:#020617;
   font-weight:600;
   text-decoration:none;
-  transition:.25s ease;
+  transition:.25s;
 }
-
 .cta:hover{
   transform:translateY(-2px);
   box-shadow:0 18px 40px rgba(56,189,248,.25);
 }
 
+/* GRID */
 .grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
@@ -120,6 +105,7 @@ p{color:var(--muted)}
   margin-top:60px;
 }
 
+/* STANDARD CARD */
 .card{
   background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
   border:1px solid var(--border);
@@ -130,22 +116,54 @@ p{color:var(--muted)}
   transition:.35s ease;
 }
 
-.card.reveal{
-  opacity:1;
-  transform:none;
-}
+.card.reveal{opacity:1;transform:none}
 
 .card:hover{
   transform:translateY(-6px);
   box-shadow:0 26px 60px rgba(0,0,0,.45);
 }
 
-.price{
-  font-size:34px;
-  font-weight:700;
-  margin:14px 0;
+/* PROMOTION GRID */
+.promo-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:36px;
+  margin-top:70px;
 }
 
+.promo{
+  position:relative;
+  background:linear-gradient(180deg,rgba(56,189,248,.18),rgba(255,255,255,.03));
+  border:1px solid rgba(56,189,248,.35);
+  border-radius:22px;
+  padding:40px;
+  transition:.35s ease;
+}
+
+.promo::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:22px;
+  box-shadow:0 0 80px rgba(56,189,248,.15);
+  opacity:0;
+  transition:.35s;
+}
+
+.promo:hover::after{opacity:1}
+
+.promo h3{font-size:22px}
+.promo p{margin:16px 0 24px}
+
+.promo a{
+  color:var(--accent);
+  font-weight:600;
+  text-decoration:none;
+}
+
+.price{font-size:34px;font-weight:700;margin:14px 0}
+
+/* FOOTER */
 footer{
   border-top:1px solid var(--border);
   padding:80px 100px 40px;
@@ -159,8 +177,8 @@ footer{
 
 footer h4{
   font-size:14px;
-  letter-spacing:.4px;
   text-transform:uppercase;
+  letter-spacing:.4px;
 }
 
 footer a{
@@ -180,7 +198,6 @@ input{
   border:1px solid var(--border);
   border-radius:14px;
   color:var(--text);
-  font-family:Inter,sans-serif;
 }
 
 .footer-bottom{
@@ -196,7 +213,6 @@ input{
 
 <header>
   <div class="logo">
-    <!-- INLINE SVG LOGO -->
     <svg viewBox="0 0 120 120" fill="none">
       <rect x="6" y="6" width="108" height="108" rx="24"
         stroke="#38BDF8" stroke-width="6"/>
@@ -211,7 +227,6 @@ input{
     </svg>
     <span>Secuvia</span>
   </div>
-
   <nav>
     <a href="#products">Products</a>
     <a href="#how">How It Works</a>
@@ -224,63 +239,56 @@ input{
 <section class="hero">
   <h1>Cybersecurity made simple<br>for small businesses</h1>
   <p>
-    Secuvia helps small businesses stay protected with security assessments,
-    real-time threat monitoring, compliance support, and employee training —
-    delivered with clarity and trust.
+    Prevent cyber risks with clear assessments, real-time monitoring,
+    compliance support, and employee training — all in one platform.
   </p>
   <a href="#contact" class="cta">Get a Free Security Overview</a>
 </section>
 
-<section id="products">
-  <h2>Products & Services</h2>
-  <p>Practical cybersecurity tools designed to protect your business without complexity.</p>
+<!-- PROMOTIONAL PRODUCTS -->
+<section>
+  <h2>Featured Security Solutions</h2>
+  <p>Our most trusted protection services for growing businesses.</p>
 
-  <div class="grid">
-    <div class="card"><h3>Security Assessment</h3><p>Identify vulnerabilities early.</p></div>
-    <div class="card"><h3>Threat Monitoring</h3><p>Detect suspicious activity in real time.</p></div>
-    <div class="card"><h3>Incident Response</h3><p>Expert guidance when issues occur.</p></div>
-    <div class="card"><h3>Compliance Templates</h3><p>Simple, ready-to-use documentation.</p></div>
-    <div class="card"><h3>Employee Training</h3><p>Reduce human risk with awareness training.</p></div>
+  <div class="promo-grid">
+    <div class="promo">
+      <h3>Website Security Audit</h3>
+      <p>Uncover vulnerabilities and misconfigurations before attackers do.</p>
+      <a href="#contact">Request Audit →</a>
+    </div>
+    <div class="promo">
+      <h3>24/7 Threat Monitoring</h3>
+      <p>Continuous monitoring to detect suspicious activity in real time.</p>
+      <a href="#contact">Start Monitoring →</a>
+    </div>
+    <div class="promo">
+      <h3>Cyber Compliance Starter</h3>
+      <p>Ready-to-use compliance templates and security policies.</p>
+      <a href="#contact">View Templates →</a>
+    </div>
   </div>
 </section>
 
-<section id="how">
-  <h2>How It Works</h2>
+<section id="products">
+  <h2>Products & Services</h2>
+  <p>Complete cybersecurity coverage without complexity.</p>
+
   <div class="grid">
-    <div class="card"><h3>Assess</h3><p>Understand your security posture.</p></div>
-    <div class="card"><h3>Monitor</h3><p>Watch for threats continuously.</p></div>
-    <div class="card"><h3>Respond</h3><p>Get guidance when issues arise.</p></div>
-    <div class="card"><h3>Improve</h3><p>Strengthen protection over time.</p></div>
+    <div class="card"><h3>Security Assessment</h3><p>Identify vulnerabilities early.</p></div>
+    <div class="card"><h3>Threat Monitoring</h3><p>Detect suspicious activity.</p></div>
+    <div class="card"><h3>Incident Response</h3><p>Expert guidance during incidents.</p></div>
+    <div class="card"><h3>Compliance Templates</h3><p>Simple documentation.</p></div>
+    <div class="card"><h3>Employee Training</h3><p>Reduce human risk.</p></div>
   </div>
 </section>
 
 <section id="pricing">
   <h2>Pricing</h2>
   <div class="grid">
-    <div class="card"><h3>Starter</h3><div class="price">₹4,999 / mo</div><p>Essential protection for small teams.</p></div>
-    <div class="card"><h3>Professional</h3><div class="price">₹14,999 / mo</div><p>Full monitoring and response support.</p></div>
+    <div class="card"><h3>Starter</h3><div class="price">₹4,999 / mo</div><p>Basic protection.</p></div>
+    <div class="card"><h3>Professional</h3><div class="price">₹14,999 / mo</div><p>Full monitoring & response.</p></div>
     <div class="card"><h3>Enterprise</h3><div class="price">Custom</div><p>Tailored security programs.</p></div>
   </div>
-</section>
-
-<section id="about">
-  <h2>About Secuvia</h2>
-  <p>
-    Secuvia exists to make cybersecurity accessible, understandable,
-    and effective for small businesses — focusing on prevention,
-    clarity, and long-term protection.
-  </p>
-</section>
-
-<section id="contact">
-  <h2>Contact Us</h2>
-  <p>Let’s talk about securing your business.</p>
-  <form class="grid">
-    <input placeholder="Name">
-    <input placeholder="Business Email">
-    <input placeholder="Message">
-    <button class="cta">Send Message</button>
-  </form>
 </section>
 
 <footer>
@@ -316,7 +324,6 @@ const observer=new IntersectionObserver(entries=>{
     }
   });
 },{threshold:.15});
-
 document.querySelectorAll('.card').forEach(c=>observer.observe(c));
 </script>
 
