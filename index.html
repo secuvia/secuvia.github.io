@@ -2,15 +2,20 @@
 <html lang="en">
 <head>
   <title>Secuvia | Bug Bounty & Cybersecurity Services</title>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <!-- SEO -->
   <meta name="description" content="Secuvia helps startups find and fix security vulnerabilities before hackers exploit them.">
   <meta name="keywords" content="bug bounty, cybersecurity, ethical hacking, web security audit, mobile app security">
-
   <link rel="stylesheet" href="style.css">
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=YOUR_GA_TRACKING_ID"></script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'YOUR_GA_TRACKING_ID');
+  </script>
 </head>
 <body>
 
@@ -26,34 +31,72 @@
 </header>
 
 <section class="hero">
+  <img src="images/hero-security.svg" alt="Cybersecurity Protection">
   <h2>Prevent Hacks Before They Happen</h2>
-  <p>We help startups find and fix security bugs before attackers do.</p>
-  <a class="button" href="services.html">Get Free Security Review</a>
+  <p>Secuvia helps startups find and fix security bugs before attackers do.</p>
+  <a class="button" href="#contactModal">Get Free Security Review</a>
 </section>
 
 <section class="container">
   <div class="card">
-    <h3>Why Secuvia?</h3>
-    <ul>
-      <li>Ethical & legal testing only</li>
-      <li>Clear reports with fixes</li>
-      <li>Startup-friendly pricing</li>
-    </ul>
+    <h3>Startup Security Check</h3>
+    <p>Basic security testing for early-stage startups.</p>
+    <strong>₹25,000</strong>
+  </div>
+  <div class="card">
+    <h3>Web App Security Audit</h3>
+    <p>Comprehensive website & API security testing.</p>
+    <strong>₹50,000</strong>
+  </div>
+  <div class="card">
+    <h3>Mobile App Security Audit</h3>
+    <p>Android/iOS security review before production.</p>
+    <strong>₹80,000</strong>
   </div>
 </section>
-<section class="hero">
-  <h2>Prevent Hacks Before They Happen</h2>
-  <p>We help startups find and fix security bugs before attackers do.</p>
-  <a class="button" href="services.html">Get Free Security Review</a>
+
+<section class="container card">
+  <h3>Security Research & Bug Bounty Writeups</h3>
+  <p>Read our real-world vulnerabilities on Medium.</p>
+  <a class="button" href="https://medium.com/@YOURUSERNAME" target="_blank">Read the Blog</a>
 </section>
 
+<!-- WhatsApp Floating -->
+<a href="https://wa.me/91XXXXXXXXXX?text=Hi Secuvia, I need a security review" class="whatsapp-float" target="_blank">
+  <img src="images/whatsapp.png" alt="Chat on WhatsApp">
+</a>
+
+<!-- Contact Modal -->
+<div id="contactModal" class="modal">
+  <div class="modal-content">
+    <h2>Contact Secuvia</h2>
+    <form action="https://formspree.io/f/xxxxxx" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" placeholder="Tell us about your project" required></textarea>
+      <button class="button" type="submit">Send Message</button>
+    </form>
+    <button class="button" onclick="document.getElementById('contactModal').style.display='none'">Close</button>
+  </div>
+</div>
+
+<script>
+  // Open modal
+  document.querySelectorAll('.button[href="#contactModal"]').forEach(btn=>{
+    btn.onclick = function(){document.getElementById('contactModal').style.display='block';return false;}
+  });
+</script>
 
 <footer>
-  © 2026 Secuvia |
-  <a href="privacy.html">Privacy</a> |
-  <a href="terms.html">Terms</a>
+  <p>© 2026 Secuvia</p>
+  <div class="socials">
+    <a href="https://linkedin.com/in/YOURNAME" target="_blank"><img src="images/linkedin.png" alt="LinkedIn"></a>
+    <a href="https://github.com/YOURUSERNAME" target="_blank"><img src="images/github.png" alt="GitHub"></a>
+    <a href="https://medium.com/@YOURUSERNAME" target="_blank"><img src="images/medium.png" alt="Medium"></a>
+    <a href="https://twitter.com/YOURUSERNAME" target="_blank"><img src="images/twitter.png" alt="Twitter"></a>
+  </div>
+  <p><a href="privacy.html">Privacy</a> | <a href="terms.html">Terms</a></p>
 </footer>
 
 </body>
 </html>
-
