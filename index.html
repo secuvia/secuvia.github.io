@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Secuvia | Small Business Cyber Security & Threat Monitoring</title>
+<title>Secuvia | Small Business Cyber Security</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="description" content="Secuvia provides small business cyber security, threat monitoring, compliance support, and employee training to protect against online threats.">
+<meta name="description" content="Secuvia provides small business cyber security, threat monitoring, compliance support, and employee training.">
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
@@ -17,17 +17,26 @@
   --text:#e5e7eb;
   --muted:#94a3b8;
   --accent:#38bdf8;
-  --radius:16px;
+  --radius:18px;
 }
 
 *{box-sizing:border-box}
 
+html{scroll-behavior:smooth}
+
 body{
   margin:0;
   font-family:Inter,sans-serif;
-  background:radial-gradient(circle at top,#020617,#000);
+  background:
+    radial-gradient(circle at top,#020617,#000);
   color:var(--text);
-  line-height:1.6;
+  line-height:1.65;
+  opacity:0;
+  animation:fadeIn .8s ease forwards;
+}
+
+@keyframes fadeIn{
+  to{opacity:1}
 }
 
 /* HEADER */
@@ -35,7 +44,7 @@ header{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  padding:24px 80px;
+  padding:28px 90px;
 }
 
 .logo{
@@ -44,17 +53,19 @@ header{
   gap:16px;
 }
 
-.logo img{height:60px}
+.logo img{height:62px}
 .logo span{
   font-size:28px;
   font-weight:600;
+  letter-spacing:.3px;
 }
 
 nav a{
-  margin-left:32px;
+  margin-left:34px;
   color:var(--text);
   text-decoration:none;
-  opacity:.85;
+  font-weight:500;
+  opacity:.8;
 }
 
 nav a:hover{opacity:1}
@@ -65,8 +76,17 @@ section{
   max-width:1200px;
 }
 
-h1{font-size:56px;line-height:1.1}
-h2{font-size:40px}
+h1{
+  font-size:58px;
+  line-height:1.08;
+  letter-spacing:-.02em;
+}
+
+h2{
+  font-size:40px;
+  margin-bottom:10px;
+}
+
 h3{font-size:20px}
 
 p{color:var(--muted)}
@@ -80,13 +100,19 @@ p{color:var(--muted)}
 
 .cta{
   display:inline-block;
-  margin-top:30px;
-  padding:16px 30px;
-  border-radius:12px;
+  margin-top:34px;
+  padding:16px 34px;
+  border-radius:14px;
   background:linear-gradient(135deg,#38bdf8,#0ea5e9);
   color:#020617;
   font-weight:600;
   text-decoration:none;
+  transition:.25s;
+}
+
+.cta:hover{
+  transform:translateY(-2px);
+  box-shadow:0 20px 40px rgba(56,189,248,.25);
 }
 
 /* GRID */
@@ -94,21 +120,36 @@ p{color:var(--muted)}
   margin-top:60px;
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:30px;
+  gap:32px;
 }
 
 .card{
-  background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
   border:1px solid var(--border);
   border-radius:var(--radius);
-  padding:32px;
+  padding:34px;
+  transition:.3s ease;
+  transform:translateY(10px);
+  opacity:0;
+}
+
+/* Reveal animation */
+.card.reveal{
+  transform:none;
+  opacity:1;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 24px 60px rgba(0,0,0,.45);
 }
 
 /* PRICING */
 .price{
-  font-size:32px;
+  font-size:34px;
   font-weight:700;
-  margin:10px 0;
+  margin:14px 0;
 }
 
 /* TESTIMONIALS */
@@ -120,11 +161,11 @@ p{color:var(--muted)}
 /* CONTACT */
 input,textarea{
   width:100%;
-  padding:14px;
-  margin-top:12px;
+  padding:14px 16px;
+  margin-top:14px;
   background:rgba(0,0,0,.4);
   border:1px solid var(--border);
-  border-radius:12px;
+  border-radius:14px;
   color:var(--text);
   font-family:Inter,sans-serif;
 }
@@ -132,18 +173,18 @@ input,textarea{
 /* FOOTER */
 footer{
   border-top:1px solid var(--border);
-  padding:70px 100px 40px;
+  padding:80px 100px 40px;
 }
 
 .footer-grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-  gap:40px;
+  gap:50px;
 }
 
 footer a{
   display:block;
-  margin-top:10px;
+  margin-top:12px;
   color:var(--muted);
   text-decoration:none;
 }
@@ -151,7 +192,7 @@ footer a{
 footer a:hover{color:var(--accent)}
 
 .footer-bottom{
-  margin-top:40px;
+  margin-top:50px;
   text-align:center;
   font-size:13px;
   color:var(--muted);
@@ -178,97 +219,57 @@ footer a:hover{color:var(--accent)}
 <section class="hero">
   <h1>Cybersecurity made simple<br>for small businesses</h1>
   <p>
-    Secuvia helps small businesses protect against online threats,
-    stay cyber compliant, and reduce risk — without complexity or high costs.
+    Protect your business from online threats with security assessments,
+    threat monitoring, compliance support, and employee training.
   </p>
   <a class="cta" href="#contact">Get a Free Security Overview</a>
 </section>
 
 <section id="products">
-  <h2>Our Products & Services</h2>
-  <p>Practical small business cyber security solutions that actually work.</p>
+  <h2>Products & Services</h2>
+  <p>Everything small businesses need to stay cyber safe.</p>
 
   <div class="grid">
-    <div class="card">
-      <h3>Security Assessment</h3>
-      <p>Identify vulnerabilities in your website, apps, and systems before attackers do.</p>
-    </div>
-    <div class="card">
-      <h3>Threat Monitoring</h3>
-      <p>Continuous monitoring to detect suspicious activity and cyber threats early.</p>
-    </div>
-    <div class="card">
-      <h3>Incident Response Support</h3>
-      <p>Step-by-step guidance to contain and recover from security incidents.</p>
-    </div>
-    <div class="card">
-      <h3>Cyber Compliance Templates</h3>
-      <p>Simple templates and policies to help with cyber compliance requirements.</p>
-    </div>
-    <div class="card">
-      <h3>Employee Security Training</h3>
-      <p>Train your team to recognize phishing, scams, and unsafe practices.</p>
-    </div>
+    <div class="card"> <h3>Security Assessment</h3><p>Identify vulnerabilities before attackers do.</p></div>
+    <div class="card"> <h3>Threat Monitoring</h3><p>Early detection of suspicious activity.</p></div>
+    <div class="card"> <h3>Incident Response</h3><p>Clear guidance when security issues occur.</p></div>
+    <div class="card"> <h3>Compliance Templates</h3><p>Simple cyber compliance documentation.</p></div>
+    <div class="card"> <h3>Employee Training</h3><p>Reduce human risk with security awareness.</p></div>
   </div>
 </section>
 
 <section id="how">
   <h2>How It Works</h2>
   <div class="grid">
-    <div class="card"><h3>1. Assess</h3><p>We evaluate your risk and security gaps.</p></div>
-    <div class="card"><h3>2. Monitor</h3><p>We watch for threats and suspicious activity.</p></div>
-    <div class="card"><h3>3. Respond</h3><p>We guide you if something goes wrong.</p></div>
-    <div class="card"><h3>4. Improve</h3><p>We help you stay secure as your business grows.</p></div>
+    <div class="card"><h3>1. Assess</h3><p>Understand your risk.</p></div>
+    <div class="card"><h3>2. Monitor</h3><p>Detect threats early.</p></div>
+    <div class="card"><h3>3. Respond</h3><p>Get expert help.</p></div>
+    <div class="card"><h3>4. Improve</h3><p>Stay secure as you grow.</p></div>
   </div>
 </section>
 
 <section id="pricing">
   <h2>Pricing</h2>
-
   <div class="grid">
-    <div class="card">
-      <h3>Starter</h3>
-      <div class="price">₹4,999 / mo</div>
-      <p>Basic security assessment, threat monitoring, compliance templates.</p>
-    </div>
-    <div class="card">
-      <h3>Professional</h3>
-      <div class="price">₹14,999 / mo</div>
-      <p>Full assessment, monitoring, incident response, employee training.</p>
-    </div>
-    <div class="card">
-      <h3>Enterprise</h3>
-      <div class="price">Custom</div>
-      <p>Advanced protection and tailored security support.</p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>What Our Clients Say</h2>
-  <div class="grid">
-    <div class="card quote">“Secuvia helped us fix security issues we didn’t know we had.”</div>
-    <div class="card quote">“Threat monitoring gave us peace of mind immediately.”</div>
-    <div class="card quote">“Their training reduced phishing risks across our team.”</div>
+    <div class="card"><h3>Starter</h3><div class="price">₹4,999/mo</div><p>Basic protection for small teams.</p></div>
+    <div class="card"><h3>Professional</h3><div class="price">₹14,999/mo</div><p>Full coverage & response support.</p></div>
+    <div class="card"><h3>Enterprise</h3><div class="price">Custom</div><p>Tailored security programs.</p></div>
   </div>
 </section>
 
 <section id="about">
   <h2>About Secuvia</h2>
   <p>
-    Secuvia was created to help small businesses stay secure in a world
-    where cyber attacks are increasing every day.
-    Our mission is to make cyber security simple, affordable, and effective.
+    Secuvia exists to make cyber security accessible for small businesses.
+    We focus on clarity, prevention, and long-term protection.
   </p>
 </section>
 
 <section id="contact">
   <h2>Contact Us</h2>
-  <p>Have questions? Let’s secure your business.</p>
-
   <form class="grid">
     <input placeholder="Name">
-    <input placeholder="Business Email">
+    <input placeholder="Email">
     <textarea rows="4" placeholder="How can we help?"></textarea>
     <button class="cta">Send Message</button>
   </form>
@@ -280,11 +281,11 @@ footer a:hover{color:var(--accent)}
       <h4>Company</h4>
       <a href="#">About</a>
       <a href="#">Blog</a>
-      <a href="#">Contact</a>
+      <a href="#">Login</a>
     </div>
     <div>
       <h4>Resources</h4>
-      <a href="#">Cyber Security Tips</a>
+      <a href="#">Small Business Cyber Security</a>
       <a href="#">Threat Monitoring</a>
       <a href="#">Cyber Compliance</a>
     </div>
@@ -295,9 +296,24 @@ footer a:hover{color:var(--accent)}
   </div>
 
   <div class="footer-bottom">
-    © 2026 Secuvia.in — Small Business Cyber Security
+    © 2026 Secuvia.in
   </div>
 </footer>
+
+<script>
+/* SCROLL REVEAL */
+const cards=document.querySelectorAll('.card');
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('reveal');
+      observer.unobserve(e.target);
+    }
+  });
+},{threshold:.15});
+
+cards.forEach(c=>observer.observe(c));
+</script>
 
 </body>
 </html>
