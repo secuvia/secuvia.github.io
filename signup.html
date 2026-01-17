@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sign Up | Secuvia</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(circle at top,#020617,#000);
+  font-family:Inter,sans-serif;
+  color:#e5e7eb;
+}
+.card{
+  width:100%;
+  max-width:420px;
+  padding:40px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:16px;
+  animation:fade .8s ease;
+}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}}
+input,button{
+  width:100%;
+  padding:14px;
+  margin-top:12px;
+  border-radius:10px;
+  border:none;
+}
+input{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);
+  color:#e5e7eb;
+}
+button{
+  background:linear-gradient(135deg,#38bdf8,#0ea5e9);
+  font-weight:600;
+  cursor:pointer;
+}
+a{color:#93c5fd;text-decoration:none;font-size:14px}
+#msg{margin-top:12px;font-size:14px}
+</style>
+</head>
+
+<body>
+<div class="card">
+<h2 style="text-align:center">Create Account</h2>
+
+<input id="email" type="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+
+<button onclick="register()">Sign Up</button>
+
+<p style="text-align:center;margin-top:14px">
+  <a href="login.html">Already have an account?</a>
+</p>
+
+<div id="msg"></div>
+</div>
+
+<script>
+async function register(){
+  const email=email.value,password=password.value,msg=document.getElementById("msg");
+
+  const res=await fetch("api/register.php",{
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body:JSON.stringify({email,password})
+  });
+
+  if(res.ok){
+    msg.style.color="#22c55e";
+    msg.textContent="Account created. You can login.";
+  }else{
+    msg.style.color="#ef4444";
+    msg.textContent="Email already exists";
+  }
+}
+</script>
+</body>
+</html>
