@@ -1,154 +1,129 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<title>Secuvia</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Secuvia — Enterprise Security</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- SEO (dynamic via JS for posts) -->
+<meta name="description" content="Enterprise-grade cybersecurity audits and research by Secuvia.">
+<meta name="keywords" content="security audit, bug bounty, api security">
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lottie-web@5.12.2/build/player/lottie.min.js"></script>
 
 <style>
+/* ================= THEME ================= */
 :root{
   --bg:#020617;
-  --card:rgba(255,255,255,.08);
+  --card:rgba(255,255,255,.06);
   --border:rgba(255,255,255,.12);
   --text:#e5e7eb;
   --muted:#94a3b8;
   --accent:#38bdf8;
-  --radius:16px;
-  --glow:0 0 40px rgba(56,189,248,.35);
 }
+.light{
+  --bg:#f8fafc;
+  --card:#ffffff;
+  --border:#e2e8f0;
+  --text:#020617;
+  --muted:#475569;
+  --accent:#2563eb;
+}
+
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  font-family:Inter;
-  background:radial-gradient(circle at top,#020617,#000);
-  color:var(--text);
-  opacity:0;
-}
+html,body{margin:0;font-family:Inter;background:var(--bg);color:var(--text)}
+body{transition:.3s}
 
 /* ================= HEADER ================= */
 header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:16px 40px;
+  position:sticky;top:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 40px;
+  background:rgba(0,0,0,.3);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
 }
 .logo{display:flex;align-items:center;gap:10px;cursor:pointer}
-.logo img{height:38px;animation:float 3s ease-in-out infinite}
-.logo span{font-size:22px;font-weight:600}
-@keyframes float{50%{transform:translateY(-4px)}}
-
+.logo img{height:34px}
 nav a{
-  margin-left:26px;
-  color:var(--text);
+  margin-left:24px;
   text-decoration:none;
-  position:relative;
+  color:var(--text);
   font-weight:500;
+  position:relative;
 }
 nav a.active::after{
-  content:"";
-  position:absolute;
-  left:0;bottom:-6px;
-  width:100%;height:2px;
-  background:var(--accent);
+  content:"";position:absolute;left:0;bottom:-6px;
+  width:100%;height:2px;background:var(--accent);
 }
-.login-btn{
-  padding:8px 18px;
-  border-radius:999px;
-  background:linear-gradient(135deg,#38bdf8,#0ea5e9);
-  color:#020617;
+.toggle{
+  margin-left:24px;
+  cursor:pointer;
+  font-size:18px;
 }
 
-/* ================= APP ================= */
-#app{min-height:100vh}
-
-/* ================= HOME ================= */
-.hero{
-  min-height:100vh;
-  padding:140px 80px 80px;
+/* ================= LAYOUT ================= */
+#app{min-height:100vh;padding:120px 60px}
+.grid{
   display:grid;
-  grid-template-columns:1.1fr 1fr;
-  gap:60px;
-  align-items:center;
-}
-.hero h1{font-size:56px}
-.hero p{color:var(--muted);font-size:18px}
-.cta{
-  display:inline-block;
-  padding:16px 30px;
-  border-radius:12px;
-  background:linear-gradient(135deg,#38bdf8,#0ea5e9);
-  color:#020617;
-  font-weight:600;
-  text-decoration:none;
-  box-shadow:var(--glow);
-}
-.services{
-  padding:120px 80px;
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-  gap:30px;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:28px;
 }
 .card{
   background:var(--card);
   border:1px solid var(--border);
-  backdrop-filter:blur(20px);
-  border-radius:var(--radius);
-  padding:32px;
-  transition:.4s;
+  border-radius:16px;
+  padding:26px;
+  transition:.3s;
 }
-.card:hover{transform:translateY(-10px);box-shadow:var(--glow)}
-.card p{color:var(--muted)}
-
-/* ================= BLOG ================= */
-.container{
-  max-width:1200px;
-  margin:auto;
-  padding:120px 40px;
-}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-  gap:26px;
-}
+.card:hover{transform:translateY(-8px)}
 .tag{
+  display:inline-block;
   font-size:12px;
+  font-weight:700;
   padding:4px 10px;
   border-radius:999px;
-  background:rgba(56,189,248,.2);
+  background:rgba(56,189,248,.15);
   color:var(--accent);
+}
+
+/* ================= POST ================= */
+article{
+  max-width:820px;
+  margin:auto;
+}
+article h1{font-size:42px}
+article p{line-height:1.7;color:var(--muted)}
+article code{
+  display:block;
+  background:rgba(0,0,0,.4);
+  padding:16px;
+  border-radius:10px;
+  overflow:auto;
 }
 
 /* ================= FOOTER ================= */
 footer{
-  padding:80px 60px 40px;
+  padding:40px;
   border-top:1px solid var(--border);
   text-align:center;
   color:var(--muted);
 }
-
-/* ================= MAGNETIC ================= */
-.magnetic{transition:.2s}
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo" onclick="go('home')">
+  <div class="logo" onclick="navigate('home')">
     <img src="images/secuvia-logo.png">
-    <span>Secuvia</span>
+    <strong>Secuvia</strong>
   </div>
   <nav>
     <a href="#home" class="nav active">Home</a>
     <a href="#blog" class="nav">Blog</a>
-    <a href="login.html" class="login-btn">Log In</a>
+    <span class="toggle" onclick="toggleTheme()">🌓</span>
   </nav>
 </header>
 
@@ -157,92 +132,105 @@ footer{
 <footer>© 2026 Secuvia.in — All rights reserved.</footer>
 
 <script>
-/* ================= DATA ================= */
+/* ================= DATA (CMS-ready) ================= */
 const POSTS=[
-  {title:"API Security Pitfalls",cat:"API",desc:"Common API vulnerabilities found during audits."},
-  {title:"Bug Bounty Recon",cat:"Bug Bounty",desc:"Real-world recon workflows that find bugs."}
+{
+  id:"api-auth",
+  title:"Breaking Modern API Authentication",
+  category:"API",
+  excerpt:"Real-world API auth flaws found during audits.",
+  content:`
+<p>APIs often fail due to weak auth models.</p>
+<code>Authorization: Bearer &lt;token&gt;</code>
+<p>We identified multiple privilege escalation vectors.</p>`
+},
+{
+  id:"recon-pro",
+  title:"Recon Like a Professional Bug Hunter",
+  category:"Bug Bounty",
+  excerpt:"Advanced recon workflows used by top hunters.",
+  content:`<p>Recon is where most bugs are found.</p>`
+}
 ];
 
-/* ================= VIEWS ================= */
+/* ================= ROUTER ================= */
 const app=document.getElementById("app");
 
-function renderHome(){
-  app.innerHTML=`
-  <section class="hero">
-    <div>
-      <h1>Enterprise-grade security<br>before attackers strike</h1>
-      <p>Trusted by startups and enterprises.</p>
-      <a class="cta magnetic">Request Security Review</a>
-    </div>
-    <div id="lottie-security"></div>
-  </section>
-
-  <section class="services">
-    <div class="card"><h3>Startup Security</h3><p>Fast audits for startups.</p></div>
-    <div class="card"><h3>Web App Audit</h3><p>Deep testing for apps & APIs.</p></div>
-    <div class="card"><h3>Mobile Security</h3><p>Android & iOS audits.</p></div>
-  </section>`;
-
-  lottie.loadAnimation({
-    container:document.getElementById("lottie-security"),
-    renderer:"svg",
-    loop:true,
-    autoplay:true,
-    path:"https://assets2.lottiefiles.com/packages/lf20_3vbOcw.json"
-  });
-
-  gsap.utils.toArray(".card").forEach(c=>{
-    gsap.from(c,{opacity:0,y:60,duration:.8,scrollTrigger:{trigger:c,start:"top 85%"}});
-  });
+function setMeta(title,desc){
+  document.title=title+" | Secuvia";
+  document.querySelector("meta[name=description]").content=desc;
 }
 
-function renderBlog(){
+function home(){
+  setMeta("Secuvia","Enterprise-grade cybersecurity audits.");
   app.innerHTML=`
-  <section class="container">
-    <h1>Insights & Research</h1>
-    <div class="grid">
-      ${POSTS.map(p=>`
-        <div class="card">
-          <span class="tag">${p.cat}</span>
-          <h3>${p.title}</h3>
-          <p>${p.desc}</p>
-        </div>`).join("")}
-    </div>
+  <section>
+    <h1>Enterprise-grade security before attackers strike</h1>
+    <p style="color:var(--muted)">Trusted by startups & enterprises.</p>
   </section>`;
+}
+
+function blog(){
+  setMeta("Insights","Security research by Secuvia");
+  app.innerHTML=`
+  <section class="grid">
+    ${POSTS.map(p=>`
+    <div class="card">
+      <span class="tag">${p.category}</span>
+      <h3>${p.title}</h3>
+      <p>${p.excerpt}</p>
+      <a href="#post/${p.id}">Read →</a>
+    </div>`).join("")}
+  </section>`;
+}
+
+function post(id){
+  const p=POSTS.find(x=>x.id===id);
+  if(!p) return navigate("blog");
+
+  setMeta(p.title,p.excerpt);
+  app.innerHTML=`
+  <article>
+    <span class="tag">${p.category}</span>
+    <h1>${p.title}</h1>
+    ${p.content}
+  </article>`;
 }
 
 /* ================= NAV ================= */
-function go(page){
-  gsap.to(app,{opacity:0,y:10,duration:.3,onComplete:()=>{
-    page==="blog"?renderBlog():renderHome();
-    setActive(page);
+function navigate(route){
+  gsap.to(app,{opacity:0,y:10,duration:.25,onComplete:()=>{
+    if(route==="blog") blog();
+    else home();
+    setActive(route);
     gsap.fromTo(app,{opacity:0,y:10},{opacity:1,y:0,duration:.4});
   }});
 }
-function setActive(page){
-  document.querySelectorAll(".nav").forEach(a=>a.classList.remove("active"));
-  document.querySelector(`[href="#${page}"]`)?.classList.add("active");
+
+function setActive(name){
+  document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
+  document.querySelector(`[href="#${name}"]`)?.classList.add("active");
 }
-document.querySelectorAll(".nav").forEach(a=>{
-  a.onclick=e=>{
-    e.preventDefault();
-    go(a.getAttribute("href").substring(1));
-  };
-});
 
-/* ================= MAGNETIC ================= */
-document.addEventListener("mousemove",e=>{
-  document.querySelectorAll(".magnetic").forEach(btn=>{
-    const r=btn.getBoundingClientRect();
-    const x=(e.clientX-r.left-r.width/2)*.15;
-    const y=(e.clientY-r.top-r.height/2)*.15;
-    btn.style.transform=`translate(${x}px,${y}px)`;
-  });
-});
+/* HASH ROUTER */
+function router(){
+  const hash=location.hash.replace("#","");
+  if(hash.startsWith("post/")) post(hash.split("/")[1]);
+  else if(hash==="blog") blog();
+  else home();
+}
+window.addEventListener("hashchange",router);
 
-/* ================= INIT ================= */
-gsap.to("body",{opacity:1,duration:.8});
-location.hash.includes("blog")?go("blog"):renderHome();
+/* ================= THEME ================= */
+function toggleTheme(){
+  document.body.classList.toggle("light");
+  localStorage.theme=document.body.classList.contains("light")?"light":"dark";
+}
+if(localStorage.theme==="light") document.body.classList.add("light");
+
+/* INIT */
+router();
+gsap.from("body",{opacity:0,duration:.8});
 </script>
 
 </body>
