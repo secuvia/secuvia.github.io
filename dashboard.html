@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard — Secuvia</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  background: #020617;
+  color: #e5e7eb;
+}
+
+header {
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+main {
+  padding: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+  gap: 20px;
+}
+
+.card {
+  background: rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 24px;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+if (localStorage.getItem("auth") !== "true") {
+  window.location = "login.html";
+}
+</script>
+
+<header>
+  <div>Secuvia Dashboard</div>
+  <button onclick="logout()">Logout</button>
+</header>
+
+<main>
+  <div class="card">Security Status: ✅ Safe</div>
+  <div class="card">Last Audit: Web App</div>
+  <div class="card">Next Scan: Scheduled</div>
+</main>
+
+<script>
+function logout() {
+  localStorage.removeItem("auth");
+  window.location = "login.html";
+}
+</script>
+
+</body>
+</html>
+
