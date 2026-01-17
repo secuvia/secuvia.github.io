@@ -2,21 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Secuvia | Cybersecurity Made Simple for Small Businesses</title>
+<title>Secuvia | Cybersecurity Made Simple</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="description" content="Secuvia helps small businesses protect against cyber threats with security assessments, threat monitoring, compliance support, and employee training.">
-
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-<!-- 🔧 Conversion Analytics (GA4 Placeholder) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-XXXXXXX'); // Replace with real GA4 ID
-</script>
 
 <style>
 :root{
@@ -27,29 +16,23 @@
   --muted:#94A3B8;
   --accent:#38BDF8;
   --gradient:linear-gradient(135deg,#38BDF8,#0EA5E9);
-  --radius:18px;
+  --radius:20px;
 }
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-
 body{
   margin:0;
   font-family:Inter,sans-serif;
   background:radial-gradient(circle at top,#020617,#000);
   color:var(--text);
-  line-height:1.65;
-  opacity:0;
-  animation:fadeIn .9s ease forwards;
+  line-height:1.6;
 }
-
-@keyframes fadeIn{to{opacity:1}}
 
 header{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  padding:26px 90px;
+  padding:28px 90px;
 }
 
 .logo{
@@ -59,7 +42,7 @@ header{
 }
 
 .logo img{
-  width:52px;
+  width:54px;
   height:auto;
 }
 
@@ -69,7 +52,7 @@ header{
 }
 
 nav a{
-  margin-left:36px;
+  margin-left:34px;
   color:var(--text);
   text-decoration:none;
   opacity:.85;
@@ -81,84 +64,64 @@ section{
   padding:120px 100px;
 }
 
-h1{font-size:56px;letter-spacing:-.02em}
-h2{font-size:40px;margin-bottom:10px}
-h3{font-size:20px}
+h1{font-size:56px}
+h2{font-size:40px;margin-bottom:12px}
+h3{font-size:22px}
 
 p{color:var(--muted)}
 
-.hero p{
-  max-width:640px;
-  font-size:18px;
-  margin-top:20px;
-}
-
 .cta{
   display:inline-block;
-  margin-top:34px;
+  margin-top:32px;
   padding:16px 34px;
   border-radius:14px;
   background:var(--gradient);
   color:#020617;
   font-weight:600;
   text-decoration:none;
-  transition:.25s;
-}
-.cta:hover{
-  transform:translateY(-2px);
-  box-shadow:0 18px 40px rgba(56,189,248,.25);
 }
 
-/* GRID */
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:32px;
-  margin-top:60px;
-}
-
-.card{
-  background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  padding:34px;
-  opacity:0;
-  transform:translateY(16px);
-  transition:.35s ease;
-}
-
-.card.reveal{opacity:1;transform:none}
-
-.card:hover{
-  transform:translateY(-6px);
-  box-shadow:0 26px 60px rgba(0,0,0,.45);
-}
-
-/* PROMOTION GRID */
+/* PRODUCT PROMO GRID */
 .promo-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-  gap:36px;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:40px;
   margin-top:70px;
 }
 
 .promo{
-  background:linear-gradient(180deg,rgba(56,189,248,.18),rgba(255,255,255,.03));
-  border:1px solid rgba(56,189,248,.35);
-  border-radius:22px;
-  padding:40px;
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+  border:1px solid var(--border);
+  border-radius:24px;
+  overflow:hidden;
+  transition:.3s ease;
 }
 
-.promo h3{font-size:22px}
-.promo p{margin:14px 0 22px}
+.promo:hover{
+  transform:translateY(-6px);
+  box-shadow:0 30px 70px rgba(0,0,0,.45);
+}
 
-.promo a{
+.promo img{
+  width:100%;
+  height:240px;
+  object-fit:cover;
+  display:block;
+}
+
+.promo-content{
+  padding:32px;
+}
+
+.promo-content p{
+  margin:14px 0 22px;
+}
+
+.promo-content a{
   color:var(--accent);
   font-weight:600;
   text-decoration:none;
 }
-
-.price{font-size:34px;font-weight:700;margin:14px 0}
 
 /* FOOTER */
 footer{
@@ -172,12 +135,6 @@ footer{
   gap:48px;
 }
 
-footer h4{
-  font-size:14px;
-  text-transform:uppercase;
-  letter-spacing:.4px;
-}
-
 footer a{
   display:block;
   margin-top:12px;
@@ -187,18 +144,8 @@ footer a{
 
 footer a:hover{color:var(--accent)}
 
-input{
-  width:100%;
-  padding:14px 16px;
-  margin-top:14px;
-  background:rgba(0,0,0,.4);
-  border:1px solid var(--border);
-  border-radius:14px;
-  color:var(--text);
-}
-
 .footer-bottom{
-  margin-top:50px;
+  margin-top:40px;
   text-align:center;
   font-size:13px;
   color:var(--muted);
@@ -210,74 +157,61 @@ input{
 
 <header>
   <div class="logo">
-    <img src="secuvia-logo.png" alt="Secuvia Security">
+    <img src="./secuvia-logo.png" alt="Secuvia Logo">
     <span>Secuvia</span>
   </div>
   <nav>
-    <a href="#products">Products</a>
-    <a href="#how">How It Works</a>
-    <a href="#pricing">Pricing</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
+    <a href="#">Products</a>
+    <a href="#">How It Works</a>
+    <a href="#">Pricing</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
   </nav>
 </header>
 
-<section class="hero">
-  <h1>Cybersecurity made simple<br>for small businesses</h1>
+<section>
+  <h1>Cybersecurity made simple for small businesses</h1>
   <p>
-    Secuvia helps you prevent cyber risks with clear security assessments,
-    continuous monitoring, compliance support, and practical employee training.
+    Clear protection, continuous monitoring, and practical security guidance
+    designed for growing companies.
   </p>
-  <a href="#contact" class="cta"
-     onclick="gtag('event','cta_click',{event_category:'conversion',event_label:'free_security_overview'})">
-     Get a Free Security Overview
-  </a>
+  <a href="#" class="cta">Get a Free Security Overview</a>
 </section>
 
+<!-- 🔐 PRODUCT PROMOTION WITH IMAGES -->
 <section>
-  <h2>Featured Security Solutions</h2>
-  <p>Focused protection where small businesses are most vulnerable.</p>
+  <h2>Security Solutions</h2>
+  <p>Focused protection for your most critical digital assets.</p>
 
   <div class="promo-grid">
+
     <div class="promo">
-      <h3>Security Assessment</h3>
-      <p>Understand your real risk exposure with a clear, actionable report.</p>
-      <a href="#contact">Request Assessment →</a>
+      <img src="./web-audit.png" alt="Web App Security Audit">
+      <div class="promo-content">
+        <h3>Web App Security Audit</h3>
+        <p>Comprehensive testing to identify vulnerabilities across your web applications and APIs.</p>
+        <a href="#">Request Audit →</a>
+      </div>
     </div>
+
     <div class="promo">
-      <h3>Threat Monitoring</h3>
-      <p>Early detection of suspicious activity before it becomes a breach.</p>
-      <a href="#contact">Enable Monitoring →</a>
+      <img src="./mobile-audit.png" alt="Mobile App Security Audit">
+      <div class="promo-content">
+        <h3>Mobile App Security Audit</h3>
+        <p>Ensure Android and iOS applications are secure before public release.</p>
+        <a href="#">Secure My App →</a>
+      </div>
     </div>
+
     <div class="promo">
-      <h3>Compliance Support</h3>
-      <p>Simple templates and guidance to meet regulatory expectations.</p>
-      <a href="#contact">View Compliance Tools →</a>
+      <img src="./startup-security.png" alt="Startup Security Check">
+      <div class="promo-content">
+        <h3>Startup Security Check</h3>
+        <p>Essential cybersecurity protection designed for early-stage companies.</p>
+        <a href="#">Start Protection →</a>
+      </div>
     </div>
-  </div>
-</section>
 
-<section id="products">
-  <h2>Products & Services</h2>
-  <p>Everything you need to stay secure—without unnecessary complexity.</p>
-
-  <div class="grid">
-    <div class="card"><h3>Security Assessment</h3><p>Identify vulnerabilities before attackers do.</p></div>
-    <div class="card"><h3>Threat Monitoring</h3><p>Continuous visibility into suspicious activity.</p></div>
-    <div class="card"><h3>Incident Response</h3><p>Expert guidance when issues arise.</p></div>
-    <div class="card"><h3>Compliance Templates</h3><p>Ready-to-use documentation.</p></div>
-    <div class="card"><h3>Employee Training</h3><p>Reduce human-related security risks.</p></div>
-  </div>
-</section>
-
-<section id="pricing">
-  <h2>Pricing</h2>
-  <p>Transparent plans designed for growing businesses.</p>
-
-  <div class="grid">
-    <div class="card"><h3>Starter</h3><div class="price">₹4,999 / mo</div><p>Essential protection for small teams.</p></div>
-    <div class="card"><h3>Professional</h3><div class="price">₹14,999 / mo</div><p>Advanced monitoring and response.</p></div>
-    <div class="card"><h3>Enterprise</h3><div class="price">Custom</div><p>Tailored security programs.</p></div>
   </div>
 </section>
 
@@ -295,28 +229,12 @@ input{
       <a href="#">Threat Monitoring</a>
       <a href="#">Compliance</a>
     </div>
-    <div>
-      <h4>Newsletter</h4>
-      <input placeholder="Your email">
-    </div>
   </div>
 
   <div class="footer-bottom">
     © 2026 Secuvia.in — All rights reserved.
   </div>
 </footer>
-
-<script>
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      e.target.classList.add('reveal');
-      observer.unobserve(e.target);
-    }
-  });
-},{threshold:.15});
-document.querySelectorAll('.card').forEach(c=>observer.observe(c));
-</script>
 
 </body>
 </html>
