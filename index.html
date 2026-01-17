@@ -8,8 +8,8 @@
   <meta name="keywords" content="bug bounty, cybersecurity, ethical hacking, web security audit, mobile app security">
   
 <!-- Dark/Light Toggle Button -->
-  <link rel="preload" href="css/style.css" as="style">
-<link rel="stylesheet" href="css/style.css">
+  <link rel="preload" href="style.css" as="style">
+<link rel="stylesheet" href="style.css">
 
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=YOUR_GA_TRACKING_ID"></script>
@@ -22,6 +22,7 @@
 
   <link rel="stylesheet" href="style.css">
   <script src="js/main.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.0/gsap.min.js"></script>
 </head>
 <body>
 
@@ -31,20 +32,27 @@
     <!-- Logo -->
     <img src="images/secuvia-logo.png" alt="Secuvia Logo" class="logo">
 
-    <!-- Navigation -->
-    <nav class="nav-links">
-      <a href="#hero">Home</a>
-      <a href="#services">Services</a>
-      <a href="#blog">Blog</a>
-      <a href="#contactModal">Contact</a>
-    </nav>
+  <!-- Navigation -->
+  <nav class="nav-links">
+    <a href="#hero" class="nav-item active">Home</a>
+    <a href="#services" class="nav-item">Services</a>
+    <a href="#blog" class="nav-item">Blog</a>
+    <a href="#contactModal" class="nav-item">Contact</a>
+    <button class="login-btn">Login</button>
+    <div class="nav-underline"></div>
+  </nav>
 
+  <!-- Sections -->
+  <section id="hero" style="height:100vh; background:#111;"></section>
+  <section id="services" style="height:100vh; background:#222;"></section>
+  <section id="blog" style="height:100vh; background:#333;"></section>
+  <section id="contactModal" style="height:100vh; background:#444;"></section>
     <!-- Right Side -->
     <div class="header-right">
 
       <!-- Security Badge -->
       <div class="security-badge">
-        <img src="images/icons/security-shield.png" alt="Security Verified">
+        <img src="images/security-shield.png" alt="Security Verified">
         <span>Security Verified</span>
       </div>
 
@@ -235,6 +243,7 @@
   revealOnScroll();
 </script>
 
+  <script src="js/main.js"></script>
 
 </body>
 </html>
