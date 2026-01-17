@@ -1,55 +1,43 @@
-<script>
 const POSTS = [
   {
-    id: "reading-js-like-hacker",
-    title: "Reading JavaScript Like a Security Researcher",
-    excerpt: "How attackers analyze JavaScript to uncover hidden APIs and logic flaws.",
-    category: "Research",
-    date: "2026-01-05",
-    readTime: "8 min read",
-    content: `
-      <h2>Why JavaScript Matters</h2>
-      <p>Client-side JavaScript often exposes hidden business logic...</p>
+    id:"reading-js-like-hacker",
+    title:"Reading JavaScript Like a Security Researcher",
+    excerpt:"How attackers analyze JavaScript to uncover hidden APIs and logic flaws.",
+    category:"Research",
+    date:"Jan 5, 2026",
+    readTime:"8 min read",
+    content:`
+      <h2>Why Hackers Read JavaScript</h2>
+      <p>JavaScript exposes hidden endpoints, roles, and feature flags.</p>
 
-      <h3>What to Look For</h3>
-      <ul>
-        <li>Hidden endpoints</li>
-        <li>Feature flags</li>
-        <li>Authorization logic</li>
-      </ul>
+      <pre><code>fetch("/api/login",{method:"POST"})</code></pre>
 
-      <pre><code class="language-js">
-fetch("/api/internal/users")
-  .then(res => res.json())
-  .then(console.log)
-      </code></pre>
+      <h2>Key Takeaway</h2>
+      <p>Client-side logic must never be trusted.</p>
     `
   },
-
   {
-    id: "recon-workflow-2025",
-    title: "My Complete Recon Workflow (2025 Edition)",
-    excerpt: "A practical recon methodology used in real bug bounty engagements.",
-    category: "Bug Bounty",
-    date: "2025-11-20",
-    readTime: "12 min read",
-    content: `
-      <h2>Recon Is Everything</h2>
-      <p>Recon is where most bugs are found...</p>
+    id:"api-security-failures",
+    title:"How APIs Fail in Production",
+    excerpt:"Real API security issues discovered during enterprise audits.",
+    category:"API",
+    date:"Jan 12, 2026",
+    readTime:"10 min read",
+    content:`
+      <h2>Broken Object Level Authorization</h2>
+      <p>The #1 API vulnerability in production systems.</p>
     `
   },
-
   {
-    id: "api-security-failures",
-    title: "How APIs Fail in Production",
-    excerpt: "Common API security failures found during enterprise audits.",
-    category: "API",
-    date: "2026-01-12",
-    readTime: "9 min read",
-    content: `
-      <h2>Broken Access Control</h2>
-      <p>APIs frequently trust user input too much...</p>
+    id:"recon-workflow-2025",
+    title:"My Complete Recon Workflow (2025)",
+    excerpt:"A practical recon methodology used in real bug bounty hunting.",
+    category:"Bug Bounty",
+    date:"Nov 20, 2025",
+    readTime:"12 min read",
+    content:`
+      <h2>Asset Discovery</h2>
+      <p>Recon starts with asset mapping.</p>
     `
   }
 ];
-</script>
